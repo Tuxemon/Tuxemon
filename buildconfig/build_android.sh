@@ -61,6 +61,12 @@ mkdir -p "$ANDROID_SDK_ROOT"
 mkdir -p "$HOME/.android"
 touch "$HOME/.android/repositories.cfg"
 
+# Sign every build with the same key so a new APK installs as an update
+# over the previous one. Without this, Gradle generates a fresh random
+# debug.keystore on each CI run and Android rejects the update.
+# Standard debug credentials: alias androiddebugkey, passwords "android".
+cp buildconfig/android/debug.keystore "$HOME/.android/debug.keystore"
+
 if [ ! -f "/tmp/$ANDROID_TOOLS_ZIP" ]; then
   wget -q -O "/tmp/$ANDROID_TOOLS_ZIP" \
     "https://dl.google.com/android/repository/$ANDROID_TOOLS_ZIP"

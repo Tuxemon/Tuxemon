@@ -405,8 +405,9 @@ A_BUTTON_IMAGE = "gfx/a-button.png"
 B_BUTTON_IMAGE = "gfx/b-button.png"
 A_BUTTON_SCALE = 1.0
 B_BUTTON_SCALE = 2.1
-START_BUTTON_W = 80
-START_BUTTON_H = 36
+START_BUTTON_W = 160
+START_BUTTON_H = 72
+START_BUTTON_FONT_SIZE = 44
 DPAD_GAP_RATIO = 0.2
 
 
@@ -528,15 +529,15 @@ class TouchOverlayUI:
         surf = pg.Surface((START_BUTTON_W, START_BUTTON_H), pg.SRCALPHA)
         pg.draw.rect(
             surf, (40, 40, 40, 200), (0, 0, START_BUTTON_W, START_BUTTON_H),
-            border_radius=6,
+            border_radius=12,
         )
         pg.draw.rect(
             surf, (150, 150, 150, 220), (0, 0, START_BUTTON_W, START_BUTTON_H),
-            width=2, border_radius=6,
+            width=4, border_radius=12,
         )
         if not pg.font.get_init():
             pg.font.init()
-        font = pg.font.Font(None, 22)
+        font = pg.font.Font(None, START_BUTTON_FONT_SIZE)
         text = font.render("MENU", True, (230, 230, 230))
         surf.blit(text, text.get_rect(center=(START_BUTTON_W // 2, START_BUTTON_H // 2)))
 

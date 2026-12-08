@@ -187,6 +187,15 @@ class TaskBase(Sprite, ABC):
         """Ensure we clear callbacks when the sprite is removed."""
         super().kill()
 
+    def is_finished(self) -> bool:
+        return self._state in (
+            AnimationState.FINISHED,
+            AnimationState.ABORTED,
+        )
+
+    def is_blocking(self) -> bool:
+        return True
+
 
 class Task(TaskBase):
     """
@@ -371,13 +380,6 @@ class Task(TaskBase):
         self._execute_callbacks(ScheduleType.ON_FINISH)
         self._execute_chain()
         self._cleanup()
-
-    def is_finish(self) -> bool:
-        """
-        Returns:
-            Whether the task is finished or not.
-        """
-        return self._state is AnimationState.FINISHED
 
     def reset_delay(self, new_delay: float) -> None:
         """
@@ -732,6 +734,12 @@ class Animation(TaskBase):
         if self.delay == 0:
             self._gather_initial_values()
 
+    def seek(self, elapsed: float) -> None:
+        """
+        Move the animation playhead to a specific elapsed time.
+        """
+        self._elapsed = max(0.0, min(elapsed, self._duration))
+
     def _gather_initial_values(self) -> None:
         """
         Gathers the initial and final values for all animated properties
@@ -796,6 +804,9 @@ class Animation(TaskBase):
         self._targets = []
         self.props.clear()
         super().kill()
+
+    def is_blocking(self) -> bool:
+        return False
 
 
 class TaskSequence(TaskBase):
@@ -1319,7 +1330,11 @@ class RetryTask(TaskBase):
         self._active_task: TaskBase | None = None
 
     def clone_task(self) -> TaskBase:
-        return self._original_task
+        """
+        Create a fresh task instance for each retry attempt.
+        Retries do not reuse task state from previous attempts.
+        """
+        return deepcopy(self._original_task)
 
     def start(self) -> None:
         super().start()

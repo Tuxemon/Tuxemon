@@ -93,6 +93,84 @@ msgstr "Wood Berry"
 msgid "wood_berry_description"
 msgstr "It changes monster type to Wood."
 
+msgid "cosmic_pellet"
+msgstr "Cosmic Pellet"
+
+msgid "cosmic_pellet_description"
+msgstr "When held, it increases the power of Cosmic techniques."
+
+msgid "earth_pellet"
+msgstr "Earth Pellet"
+
+msgid "earth_pellet_description"
+msgstr "When held, it increases the power of Earth techniques."
+
+msgid "fire_pellet"
+msgstr "Fire Pellet"
+
+msgid "fire_pellet_description"
+msgstr "When held, it increases the power of Fire techniques."
+
+msgid "frost_pellet"
+msgstr "Frost Pellet"
+
+msgid "frost_pellet_description"
+msgstr "When held, it increases the power of Frost techniques."
+
+msgid "heroic_pellet"
+msgstr "Heroic Pellet"
+
+msgid "heroic_pellet_description"
+msgstr "When held, it increases the power of Heroic techniques."
+
+msgid "lightning_pellet"
+msgstr "Lightning Pellet"
+
+msgid "lightning_pellet_description"
+msgstr "When held, it increases the power of Lightning techniques."
+
+msgid "metal_pellet"
+msgstr "Metal Pellet"
+
+msgid "metal_pellet_description"
+msgstr "When held, it increases the power of Metal techniques."
+
+msgid "normal_pellet"
+msgstr "Normal Pellet"
+
+msgid "normal_pellet_description"
+msgstr "When held, it increases the power of Normal techniques."
+
+msgid "shadow_pellet"
+msgstr "Shadow Pellet"
+
+msgid "shadow_pellet_description"
+msgstr "When held, it increases the power of Shadow techniques."
+
+msgid "sky_pellet"
+msgstr "Sky Pellet"
+
+msgid "sky_pellet_description"
+msgstr "When held, it increases the power of Sky techniques."
+
+msgid "venom_pellet"
+msgstr "Venom Pellet"
+
+msgid "venom_pellet_description"
+msgstr "When held, it increases the power of Venom techniques."
+
+msgid "water_pellet"
+msgstr "Water Pellet"
+
+msgid "water_pellet_description"
+msgstr "When held, it increases the power of Water techniques."
+
+msgid "wood_pellet"
+msgstr "Wood Pellet"
+
+msgid "wood_pellet_description"
+msgstr "When held, it increases the power of Wood techniques."
+
 msgid "potion"
 msgstr "Potion"
 
@@ -13615,6 +13693,10 @@ msgid "spyder_flower_mantleseller"
 msgstr "They're going to add a vending machine to this corner, but in the meantime you'll have to buy from me. \n"
 " We're selling element mantles. Wearing one gives resistance to that element."
 
+msgid "spyder_flower_pelletseller"
+msgstr "They're going to add a vending machine to this corner, but in the meantime you'll have to buy from me. \n"
+" We're selling element pellets. Hold one and your techniques of that element hit harder."
+
 msgid "spyder_route1_beachcomber"
 msgstr ""
 "To run, just hold down the SHIFT key. \n"
@@ -16446,6 +16528,9 @@ msgstr "Titus"
 
 msgid "spyder_flowerscoop_orla"
 msgstr "Orla"
+
+msgid "spyder_flowerscoop_rhys"
+msgstr "Rhys"
 
 msgid "spyder_cottonhouse2_davis"
 msgstr "Davis"

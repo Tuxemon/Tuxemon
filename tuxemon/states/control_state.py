@@ -2,6 +2,7 @@
 # Copyright (c) 2014-2026 William Edwards <shadowapex@gmail.com>, Benjamin Bean <superman2k5@gmail.com>
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from functools import partial
 from typing import TYPE_CHECKING, Any, ClassVar
@@ -133,6 +134,28 @@ class ControlState(PygameMenuState):
             onchange=on_change_screen_size,
             font_size=self.font_type.small,
         )
+
+        controller = self.client.config.controller
+        if controller.overlay or os.environ.get("ANDROID_PRIVATE"):
+            # Takes effect the next time the game starts.
+            def on_change_touch_layout(value: Any, layout: str) -> None:
+                self.client.config.update_attribute(
+                    "controller", "touch_layout", layout
+                )
+
+            touch_layouts: list[tuple[Any, ...]] = [
+                (T.translate("menu_touch_layout_overlay"), "overlay"),
+                (T.translate("menu_touch_layout_beside"), "beside"),
+            ]
+            menu.add.selector(
+                title=T.translate("menu_touch_layout").upper(),
+                items=touch_layouts,
+                selector_id="touch_layout",
+                default=1 if controller.touch_layout == "beside" else 0,
+                style="fancy",
+                onchange=on_change_touch_layout,
+                font_size=self.font_type.small,
+            )
 
         if not self.main_menu:
 

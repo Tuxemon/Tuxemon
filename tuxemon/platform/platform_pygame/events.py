@@ -20,6 +20,7 @@ from tuxemon.platform.events import (
     InputHandler,
     PlayerInput,
 )
+from tuxemon.platform.touch_layout import layout_controls
 from tuxemon.session import local_session
 from tuxemon.ui.draw import blit_alpha
 
@@ -433,20 +434,98 @@ class DPadButtonInfo:
     rect: Rect = field(default_factory=lambda: Rect(0, 0, 0, 0))
 
 
+_REPAINT_EVENTS = frozenset(
+    getattr(pg, name)
+    for name in (
+        "VIDEOEXPOSE",
+        "WINDOWEXPOSED",
+        "WINDOWSHOWN",
+        "WINDOWRESTORED",
+        "WINDOWFOCUSGAINED",
+        "WINDOWSIZECHANGED",
+    )
+    if hasattr(pg, name)
+)
+
+# How often (in draws) the beside layout repaints its margins even if
+# nothing asked it to, in case the OS discarded the window's contents.
+BESIDE_REPAINT_INTERVAL = 60
+
+
+def _dpad_rects(pos: tuple[int, int], size: tuple[int, int]) -> DPadRectsInfo:
+    """Touch areas of the four D-pad arms, for a D-pad at pos of size."""
+    pos_x, pos_y = pos
+    width, height = size
+
+    gap_size = int(width * DPAD_GAP_RATIO)
+    half_gap = gap_size // 2
+
+    w_arm = width - gap_size  # Total width of the horizontal arms (L+R)
+    h_arm = height - gap_size  # Total height of the vertical arms (U+D)
+
+    return DPadRectsInfo(
+        up=Rect(pos_x + half_gap, pos_y, width - gap_size, h_arm // 2),
+        down=Rect(
+            pos_x + half_gap,
+            pos_y + height - h_arm // 2,
+            width - gap_size,
+            h_arm // 2,
+        ),
+        left=Rect(pos_x, pos_y + half_gap, w_arm // 2, height - gap_size),
+        right=Rect(
+            pos_x + width - w_arm // 2,
+            pos_y + half_gap,
+            w_arm // 2,
+            height - gap_size,
+        ),
+    )
+
+
 class TouchOverlayUI:
-    def __init__(self, transparency: int, resolution: tuple[int, int]) -> None:
+    """
+    Draws the touch controls and knows where they are.
+
+    Parameters:
+        transparency: Alpha (0-255) used when drawing over the game.
+        resolution: Size of the surface the controls are laid out on: the
+            game screen for the overlay layout, the whole window for the
+            beside layout.
+        viewport: Where the game is drawn inside the window, for the beside
+            layout. None for the overlay layout.
+    """
+
+    def __init__(
+        self,
+        transparency: int,
+        resolution: tuple[int, int],
+        viewport: Rect | None = None,
+    ) -> None:
         self.transparency = transparency
         self.resolution = resolution
+        self.viewport = viewport
         self.dpad: DPadInfo
         self.a_button: DPadButtonInfo
         self.b_button: DPadButtonInfo
+        self._draws_until_repaint = 0
         self.load()
+
+    @property
+    def beside(self) -> bool:
+        """Whether the controls are drawn beside the game, not over it."""
+        return self.viewport is not None
+
+    def request_repaint(self) -> None:
+        """Repaint the margins on the next draw (beside layout)."""
+        self._draws_until_repaint = 0
 
     def set_transparency(self, value: int) -> None:
         self.transparency = max(0, min(255, value))
 
     def load(self) -> None:
         """Loads the UI elements and re-initializes the frozen dataclasses."""
+        if self.viewport is not None:
+            self._load_beside(self.viewport)
+            return
 
         dpad_surface = graphics.load_and_scale(DPAD_IMAGE)
         dpad_position = (
@@ -454,31 +533,7 @@ class TouchOverlayUI:
             self.resolution[1] - dpad_surface.get_height(),
         )
 
-        width, height = dpad_surface.get_width(), dpad_surface.get_height()
-        pos_x, pos_y = dpad_position
-
-        gap_size = int(width * DPAD_GAP_RATIO)
-        half_gap = gap_size // 2
-
-        w_arm = width - gap_size  # Total width of the horizontal arms (L+R)
-        h_arm = height - gap_size  # Total height of the vertical arms (U+D)
-
-        dpad_rects = DPadRectsInfo(
-            up=Rect(pos_x + half_gap, pos_y, width - gap_size, h_arm // 2),
-            down=Rect(
-                pos_x + half_gap,
-                pos_y + height - h_arm // 2,
-                width - gap_size,
-                h_arm // 2,
-            ),
-            left=Rect(pos_x, pos_y + half_gap, w_arm // 2, height - gap_size),
-            right=Rect(
-                pos_x + width - w_arm // 2,
-                pos_y + half_gap,
-                w_arm // 2,
-                height - gap_size,
-            ),
-        )
+        dpad_rects = _dpad_rects(dpad_position, dpad_surface.get_size())
 
         self.dpad = DPadInfo(
             surface=dpad_surface,
@@ -524,8 +579,38 @@ class TouchOverlayUI:
             rect=button_rect,
         )
 
-    def _create_start_button(self) -> DPadButtonInfo:
-        """Build the MENU/START button surface and rect programmatically."""
+    def _load_beside(self, viewport: Rect) -> None:
+        """Lay the controls out in the margins around the game."""
+        start_surface = self._render_start_surface()
+        rects = layout_controls(
+            self.resolution, viewport, start_surface.get_size()
+        )
+
+        def fit(image_path: str, rect: Rect) -> DPadButtonInfo:
+            surface = pg.transform.smoothscale(
+                graphics.load_image(image_path), rect.size
+            )
+            return DPadButtonInfo(
+                surface=surface, position=rect.topleft, rect=Rect(rect)
+            )
+
+        dpad = fit(DPAD_IMAGE, rects.dpad)
+        self.dpad = DPadInfo(
+            surface=dpad.surface,
+            position=dpad.position,
+            rect=_dpad_rects(rects.dpad.topleft, rects.dpad.size),
+        )
+        self.a_button = fit(A_BUTTON_IMAGE, rects.a_button)
+        self.b_button = fit(B_BUTTON_IMAGE, rects.b_button)
+        self.start_button = DPadButtonInfo(
+            surface=start_surface,
+            position=rects.start_button.topleft,
+            rect=Rect(rects.start_button),
+        )
+        self.request_repaint()
+
+    def _render_start_surface(self) -> Surface:
+        """Draw the MENU/START button."""
         surf = pg.Surface((START_BUTTON_W, START_BUTTON_H), pg.SRCALPHA)
         pg.draw.rect(
             surf, (40, 40, 40, 200), (0, 0, START_BUTTON_W, START_BUTTON_H),
@@ -540,7 +625,11 @@ class TouchOverlayUI:
         font = pg.font.Font(None, START_BUTTON_FONT_SIZE)
         text = font.render("MENU", True, (230, 230, 230))
         surf.blit(text, text.get_rect(center=(START_BUTTON_W // 2, START_BUTTON_H // 2)))
+        return surf
 
+    def _create_start_button(self) -> DPadButtonInfo:
+        """Build the MENU/START button surface and rect programmatically."""
+        surf = self._render_start_surface()
         pos_x = self.resolution[0] // 2 - START_BUTTON_W // 2
         pos_y = self.resolution[1] - START_BUTTON_H - 8
         return DPadButtonInfo(
@@ -551,6 +640,10 @@ class TouchOverlayUI:
 
     def draw(self, screen: Surface) -> None:
         """Draws the UI overlay."""
+        if self.beside:
+            self._draw_beside()
+            return
+
         blit_alpha(
             screen, self.dpad.surface, self.dpad.position, self.transparency
         )
@@ -574,12 +667,58 @@ class TouchOverlayUI:
         )
 
 
+    def _draw_beside(self) -> None:
+        """
+        Paint the margins around the game.
+
+        The game never draws outside its viewport, so the margins only need
+        painting now and then, not every frame.
+        """
+        if self._draws_until_repaint > 0:
+            self._draws_until_repaint -= 1
+            return
+        self._draws_until_repaint = BESIDE_REPAINT_INTERVAL
+
+        window = pg.display.get_surface()
+        if window is None:
+            return
+
+        # Clear the margins first, so the controls' soft edges don't build
+        # up when they are drawn again.
+        assert self.viewport is not None
+        window_rect = window.get_rect()
+        vp = self.viewport
+        black = (0, 0, 0)
+        window.fill(black, Rect(0, 0, vp.left, window_rect.height))
+        window.fill(
+            black,
+            Rect(vp.right, 0, window_rect.width - vp.right, window_rect.height),
+        )
+        window.fill(
+            black,
+            Rect(vp.left, vp.bottom, vp.width, window_rect.height - vp.bottom),
+        )
+
+        for control in (
+            self.dpad,
+            self.a_button,
+            self.b_button,
+            self.start_button,
+        ):
+            window.blit(control.surface, control.position)
+
+
 class PygameTouchOverlayInput(PygameEventHandler):
     default_input_map: ClassVar[Mapping[int | None, int]] = {}
 
-    def __init__(self, transparency: int, resolution: tuple[int, int]) -> None:
+    def __init__(
+        self,
+        transparency: int,
+        resolution: tuple[int, int],
+        viewport: Rect | None = None,
+    ) -> None:
         super().__init__()
-        self.ui = TouchOverlayUI(transparency, resolution)
+        self.ui = TouchOverlayUI(transparency, resolution, viewport)
         self.resolution = resolution
         self.buttons = {
             buttons.UP: PlayerInput(buttons.UP),
@@ -604,6 +743,11 @@ class PygameTouchOverlayInput(PygameEventHandler):
         if input_event.type == pg.WINDOWFOCUSLOST:
             for fid in list(self._active_touches.keys()):
                 self._handle_finger_up(fid)
+            return
+
+        # The window's contents may have been lost; paint the margins again.
+        if input_event.type in _REPAINT_EVENTS:
+            self.ui.request_repaint()
             return
 
         if input_event.type in (pg.FINGERDOWN, pg.FINGERUP, pg.FINGERMOTION):
@@ -682,6 +826,23 @@ class PygameTouchOverlayInput(PygameEventHandler):
         self.ui.draw(screen)
 
 
+def _window_to_game(pos: tuple[int, int]) -> tuple[int, int] | None:
+    """
+    Convert a window position to a position on the game screen.
+
+    Only differs when the game is drawn inside a larger window (the beside
+    touch layout). Returns None for positions outside the game.
+    """
+    from tuxemon import prepare
+
+    viewport = prepare.DISPLAY_CONTEXT.viewport
+    if viewport is None:
+        return pos
+    if not viewport.collidepoint(pos):
+        return None
+    return (pos[0] - viewport.x, pos[1] - viewport.y)
+
+
 class PygameMouseInput(PygameEventHandler):
     """
     Mouse event handler.
@@ -697,6 +858,9 @@ class PygameMouseInput(PygameEventHandler):
 
     def process_event(self, pg_event: Event) -> None:
         if pg_event.type == pg.MOUSEBUTTONDOWN:
-            self.press(buttons.MOUSELEFT, pg_event.pos)
+            pos = _window_to_game(pg_event.pos)
+            if pos is None:
+                return
+            self.press(buttons.MOUSELEFT, pos)
         elif pg_event.type == pg.MOUSEBUTTONUP:
             self.release(buttons.MOUSELEFT)

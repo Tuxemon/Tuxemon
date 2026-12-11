@@ -111,6 +111,9 @@ class ControlsConfig(BaseModel):
 class ControllerConfigModel(BaseModel):
     type: str | None = None
     overlay: bool = False
+    # "overlay": touch controls drawn over the game.
+    # "beside": game at the top centre, controls in the margins around it.
+    touch_layout: Literal["overlay", "beside"] = "overlay"
     transparency: int = 45
     hide_mouse: bool = True
     show_input_visualizer: bool = False
@@ -433,6 +436,10 @@ class ControllerConfig:
     @property
     def overlay(self) -> bool:
         return self._model.overlay
+
+    @property
+    def touch_layout(self) -> str:
+        return self._model.touch_layout
 
     @property
     def transparency(self) -> int:

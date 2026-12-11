@@ -5025,6 +5025,15 @@ msgstr "Southern"
 msgid "menu_screen_size"
 msgstr "Screen Size (EXPERIMENTAL)"
 
+msgid "menu_touch_layout"
+msgstr "Touch Controls (on restart)"
+
+msgid "menu_touch_layout_overlay"
+msgstr "Over game"
+
+msgid "menu_touch_layout_beside"
+msgstr "Beside game"
+
 msgid "options_new_input_key0"
 msgstr "Press a key to set your new input key"
 

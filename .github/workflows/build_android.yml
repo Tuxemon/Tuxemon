@@ -1,0 +1,39 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 2026-06-android-build
+
+permissions:
+  contents: write  # needed to publish the APK as a release
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        run: bash buildconfig/build_android.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuxemon-apk
+          path: dist/android/tuxemon-development.apk
+
+      # Also publish the APK as a release so it can be downloaded directly on
+      # a phone (artifacts are hidden on GitHub's mobile site and are zipped).
+      # Fixed URL: /releases/download/android-latest/tuxemon-development.apk
+      - name: Publish android-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest \
+            dist/android/tuxemon-development.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Android build (latest)" \
+            --notes "Built from ${GITHUB_SHA::7} on ${GITHUB_REF_NAME}."

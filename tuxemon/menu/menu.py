@@ -93,6 +93,39 @@ class FontSettings:
         )
 
 
+class GameScreenMenu(PyMenu):
+    """A pygame_menu Menu that lays itself out in the game's screen.
+
+    pygame_menu sizes and centres a menu against the display window unless
+    told otherwise, and asks again on every resize. In the "beside" touch
+    layout the game draws into a smaller area inside the window, so menus
+    would land off-centre (and partly off the game). This keeps the game's
+    screen size as the reference instead.
+    """
+
+    def __init__(
+        self, *args: Any, screen_size: tuple[int, int], **kwargs: Any
+    ) -> None:
+        self._game_screen_size = screen_size
+        kwargs.setdefault("screen_dimension", screen_size)
+        super().__init__(*args, **kwargs)
+
+    def resize(
+        self,
+        width: float,
+        height: float,
+        screen_dimension: Any = None,
+        position: Any = None,
+        recursive: bool = False,
+    ) -> PyMenu:
+        if screen_dimension is None:
+            # Set while __init__ is running too, before the first resize.
+            screen_dimension = getattr(self, "_game_screen_size", None)
+        return super().resize(
+            width, height, screen_dimension, position, recursive
+        )
+
+
 class PygameMenuState(State):
     name: ClassVar[str] = "PygameMenuState"
     transparent = True
@@ -175,10 +208,11 @@ class PygameMenuState(State):
         if rows is not None:
             kwargs["rows"] = rows
 
-        menu = PyMenu(
+        menu = GameScreenMenu(
             "",
             cfg["width"],
             cfg["height"],
+            screen_size=self.client.screen.get_size(),
             **kwargs,
         )
 

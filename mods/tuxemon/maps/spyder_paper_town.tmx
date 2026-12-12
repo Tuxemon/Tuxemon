@@ -228,7 +228,9 @@
     <property name="act49" value="wait 1.0"/>
     <property name="act50" value="translated_dialog spyder_papertown_myfirstmon2"/>
     <property name="act51" value="pathfind spyder_dante,19,13"/>
-    <property name="act52" value="remove_npc spyder_dante"/>
+    <property name="act52" value="char_face spyder_dante,up"/>
+    <property name="act53" value="char_move spyder_dante,up 1"/>
+    <property name="act54" value="remove_npc spyder_dante"/>
     <property name="act60" value="set_variable dantebin:yes"/>
     <property name="act70" value="unlock_controls"/>
     <property name="cond1" value="is char_at player"/>
@@ -465,6 +467,8 @@
     <property name="act40" value="translated_dialog spyder_papertown_stopthere"/>
     <property name="act50" value="pathfind player,4,12"/>
     <property name="act60" value="pathfind spyder_dante,19,13"/>
+    <property name="act61" value="char_face spyder_dante,up"/>
+    <property name="act62" value="char_move spyder_dante,up 1"/>
     <property name="act80" value="remove_npc spyder_dante"/>
     <property name="act81" value="unlock_controls"/>
     <property name="cond1" value="is char_at player"/>
@@ -509,7 +513,9 @@
     <property name="act49" value="wait 1.0"/>
     <property name="act50" value="translated_dialog spyder_papertown_myfirstmon2"/>
     <property name="act51" value="pathfind spyder_dante,19,13"/>
-    <property name="act52" value="remove_npc spyder_dante"/>
+    <property name="act52" value="char_face spyder_dante,up"/>
+    <property name="act53" value="char_move spyder_dante,up 1"/>
+    <property name="act54" value="remove_npc spyder_dante"/>
     <property name="act60" value="set_variable dantefirst:yes"/>
     <property name="act61" value="set_variable dantebin:yes"/>
     <property name="act70" value="unlock_controls"/>

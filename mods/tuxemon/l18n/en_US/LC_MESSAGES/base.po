@@ -13617,7 +13617,7 @@ msgstr "They're going to add a vending machine to this corner, but in the meanti
 
 msgid "spyder_route1_beachcomber"
 msgstr ""
-"To run, just hold down the SHIFT key. \n"
+"To run, just hold down ${{run_button}}. \n"
 " Look! I'm free as an ELOFLY!"
 
 msgid "spyder_cottonhouse1_homemaker"

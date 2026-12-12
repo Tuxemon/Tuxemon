@@ -5260,7 +5260,7 @@ msgstr "你让维维帕雷进化了吗?"
 
 msgid "spyder_route1_beachcomber"
 msgstr ""
-"要奔跑,只需按住SHIFT键. \n"
+"要奔跑,只需按住${{run_button}}. \n"
 " 看!我像埃洛飞一样自由!"
 
 msgid "spyder_cottonhouse1_homemaker"

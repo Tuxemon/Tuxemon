@@ -3019,7 +3019,7 @@ msgstr ""
 
 msgid "spyder_route1_beachcomber"
 msgstr ""
-"Pour courir, il suffit de maintenant la touche Maj.\n"
+"Pour courir, il suffit de maintenir ${{run_button}}.\n"
 " Regardez-moi ! Je suis léger comme un ELOFLY !"
 
 msgid "spyder_cottonhouse2_magician"

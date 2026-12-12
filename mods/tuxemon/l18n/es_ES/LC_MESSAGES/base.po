@@ -3366,7 +3366,7 @@ msgstr ""
 
 msgid "spyder_route1_beachcomber"
 msgstr ""
-"Para correr tan solo mantén presionada la tecla SHIFT.\n"
+"Para correr tan solo mantén presionado ${{run_button}}.\n"
 "¡Mírame! ¡Soy libre como un ELOFLY!"
 
 msgid "spyder_route4_rincewind2"

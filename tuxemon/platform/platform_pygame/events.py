@@ -20,7 +20,11 @@ from tuxemon.platform.events import (
     InputHandler,
     PlayerInput,
 )
-from tuxemon.platform.touch_layout import layout_controls
+from tuxemon.platform.touch_layout import (
+    ControlRects,
+    layout_controls,
+    pick_control,
+)
 from tuxemon.session import local_session
 from tuxemon.ui.draw import blit_alpha
 
@@ -504,6 +508,7 @@ class TouchOverlayUI:
         self.resolution = resolution
         self.viewport = viewport
         self.dpad: DPadInfo
+        self.control_rects: ControlRects | None = None
         self.a_button: DPadButtonInfo
         self.b_button: DPadButtonInfo
         self._draws_until_repaint = 0
@@ -585,6 +590,7 @@ class TouchOverlayUI:
         rects = layout_controls(
             self.resolution, viewport, start_surface.get_size()
         )
+        self.control_rects = rects
 
         def fit(image_path: str, rect: Rect) -> DPadButtonInfo:
             surface = pg.transform.smoothscale(
@@ -602,6 +608,10 @@ class TouchOverlayUI:
         )
         self.a_button = fit(A_BUTTON_IMAGE, rects.a_button)
         self.b_button = fit(B_BUTTON_IMAGE, rects.b_button)
+        if start_surface.get_size() != rects.start_button.size:
+            start_surface = pg.transform.smoothscale(
+                start_surface, rects.start_button.size
+            )
         self.start_button = DPadButtonInfo(
             surface=start_surface,
             position=rects.start_button.topleft,
@@ -708,6 +718,17 @@ class TouchOverlayUI:
             window.blit(control.surface, control.position)
 
 
+_CONTROL_BUTTONS = {
+    "up": buttons.UP,
+    "down": buttons.DOWN,
+    "left": buttons.LEFT,
+    "right": buttons.RIGHT,
+    "a": buttons.A,
+    "b": buttons.B,
+    "start": buttons.START,
+}
+
+
 class PygameTouchOverlayInput(PygameEventHandler):
     default_input_map: ClassVar[Mapping[int | None, int]] = {}
 
@@ -807,6 +828,14 @@ class PygameTouchOverlayInput(PygameEventHandler):
 
     def get_touched_button(self, pos: tuple[int, int]) -> int | None:
         """Determine which button was pressed based on position."""
+        ui = self.ui
+        if ui.viewport is not None and ui.control_rects is not None:
+            # Beside layout: each control has a forgiving zone around it.
+            control = pick_control(
+                pos, ui.control_rects, ui.viewport, self.resolution[1]
+            )
+            return _CONTROL_BUTTONS.get(control) if control else None
+
         for name, rect in [
             (buttons.UP, self.ui.dpad.rect.up),
             (buttons.DOWN, self.ui.dpad.rect.down),

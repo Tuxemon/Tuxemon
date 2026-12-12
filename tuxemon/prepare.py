@@ -72,6 +72,17 @@ def _get_device_size() -> tuple[int, int] | None:
     return None
 
 
+def _get_window_size() -> tuple[int, int] | None:
+    """Size in pixels of the space the window was actually given."""
+    try:
+        size = pg.display.get_window_size()
+    except (AttributeError, pg.error):
+        return None
+    if size[0] > 0 and size[1] > 0:
+        return size
+    return None
+
+
 def _get_beside_layout(
     is_android: bool, game_size: tuple[int, int]
 ) -> BesideLayout | None:
@@ -153,9 +164,30 @@ def pygame_init() -> DisplayContext:
         # The window is bigger than the game. The game draws into a
         # subsurface (which shares the window's pixels, so there is no
         # extra copy) and the touch controls fill the margins.
+        if is_android:
+            # Hide the status and navigation bars, so the whole screen is
+            # available and the stretch stays a whole number.
+            flags |= pg.FULLSCREEN
         window = pg.display.set_mode(
             beside.window_size, flags, vsync=CONFIG.vsync
         )
+        if is_android:
+            # The screen size reported at startup includes any system bars
+            # or cutouts that stay visible. If the space the app actually
+            # got is different, size the window to fit that instead, or
+            # SDL would shrink it by an uneven amount.
+            actual = _get_window_size()
+            if actual is not None:
+                refit = compute_beside_layout(actual, resolution)
+                if (
+                    refit is not None
+                    and refit.window_size != beside.window_size
+                ):
+                    logger.info(f"Window is {actual}; refitting layout")
+                    beside = refit
+                    window = pg.display.set_mode(
+                        beside.window_size, flags, vsync=CONFIG.vsync
+                    )
         window.fill((0, 0, 0))
         viewport = beside.viewport
         screen = window.subsurface(viewport)

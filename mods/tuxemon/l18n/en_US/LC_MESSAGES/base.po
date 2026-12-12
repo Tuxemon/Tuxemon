@@ -5029,7 +5029,7 @@ msgid "menu_touch_layout"
 msgstr "Touch Controls (on restart)"
 
 msgid "menu_touch_layout_overlay"
-msgstr "Over game"
+msgstr "Stretched"
 
 msgid "menu_touch_layout_beside"
 msgstr "Beside game"

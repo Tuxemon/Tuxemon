@@ -144,14 +144,14 @@ class ControlState(PygameMenuState):
                 )
 
             touch_layouts: list[tuple[Any, ...]] = [
-                (T.translate("menu_touch_layout_overlay"), "overlay"),
                 (T.translate("menu_touch_layout_beside"), "beside"),
+                (T.translate("menu_touch_layout_overlay"), "overlay"),
             ]
             menu.add.selector(
                 title=T.translate("menu_touch_layout").upper(),
                 items=touch_layouts,
                 selector_id="touch_layout",
-                default=1 if controller.touch_layout == "beside" else 0,
+                default=0 if controller.touch_layout == "beside" else 1,
                 style="fancy",
                 onchange=on_change_touch_layout,
                 font_size=self.font_type.small,

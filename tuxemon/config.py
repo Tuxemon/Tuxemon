@@ -111,9 +111,9 @@ class ControlsConfig(BaseModel):
 class ControllerConfigModel(BaseModel):
     type: str | None = None
     overlay: bool = False
-    # "overlay": touch controls drawn over the game.
     # "beside": game at the top centre, controls in the margins around it.
-    touch_layout: Literal["overlay", "beside"] = "overlay"
+    # "overlay": game stretched to fill the screen, controls drawn over it.
+    touch_layout: Literal["overlay", "beside"] = "beside"
     transparency: int = 45
     hide_mouse: bool = True
     show_input_visualizer: bool = False

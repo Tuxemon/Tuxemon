@@ -21,6 +21,15 @@ from pygame.rect import Rect
 # Space kept between controls and the edges of their margin, in window pixels.
 PADDING = 8
 
+# How far outside a control a touch still counts as pressing it, as a
+# fraction of the window height. Touches between two controls go to the
+# nearer one.
+TOUCH_REACH = 0.15
+
+# Touches this close to the middle of the D-pad, as a fraction of its
+# width, press no direction.
+DPAD_DEAD_ZONE = 0.1
+
 
 @dataclass(frozen=True)
 class BesideLayout:
@@ -89,7 +98,8 @@ def layout_controls(
     Parameters:
         window_size: Size of the whole window.
         viewport: Where the game is drawn.
-        start_size: Size of the MENU button.
+        start_size: Size of the MENU button. It may be given a narrower
+            rect if there is not room for it.
 
     Returns:
         A rect for each control.
@@ -104,20 +114,23 @@ def layout_controls(
     # half the screen. On narrow (16:9) screens it may overlap the bottom
     # left corner of the game rather than becoming too small to use.
     dpad_size = min(left_w - 2 * PADDING, int(window_h * 0.45))
-    dpad_size = max(dpad_size, int(window_h * 0.3))
+    dpad_size = max(dpad_size, int(window_h * 0.25))
     dpad = Rect(0, 0, dpad_size, dpad_size)
     dpad.centerx = max(left_w // 2, PADDING + dpad_size // 2)
     dpad.bottom = window_h - PADDING
 
-    # A and B: arranged diagonally, A up and to the right of B.
-    button_size = min((right_w - 3 * PADDING) // 2, int(window_h * 0.2))
+    # A and B: stacked diagonally, A above and to the right of B. The
+    # right margin is tall, so stacking them lets each be nearly as wide
+    # as the margin instead of half of it.
+    inner_w = right_w - 2 * PADDING
+    button_size = min(int(inner_w * 0.75), int(window_h * 0.3))
     button_size = max(button_size, int(window_h * 0.14))
+    b_button = Rect(0, 0, button_size, button_size)
+    b_button.left = min(right_x + PADDING, window_w - PADDING - button_size)
+    b_button.bottom = window_h - PADDING
     a_button = Rect(0, 0, button_size, button_size)
     a_button.right = window_w - PADDING
-    a_button.bottom = window_h - PADDING - int(button_size * 0.6)
-    b_button = Rect(0, 0, button_size, button_size)
-    b_button.right = a_button.left - PADDING
-    b_button.bottom = window_h - PADDING
+    a_button.bottom = b_button.top - PADDING
 
     start_w, start_h = start_size
     start_button = Rect(0, 0, start_w, start_h)
@@ -125,7 +138,70 @@ def layout_controls(
         start_button.centerx = viewport.centerx
         start_button.centery = viewport.bottom + bottom_h // 2
     else:
+        # Top of the right margin, narrowed if the margin is too thin.
+        start_button.width = min(start_w, right_w - 2 * PADDING)
         start_button.centerx = right_x + right_w // 2
         start_button.top = PADDING
 
     return ControlRects(dpad, a_button, b_button, start_button)
+
+
+def _distance_to_rect(pos: tuple[int, int], rect: Rect) -> float:
+    """Distance from pos to the nearest point of rect (0 if inside)."""
+    dx = max(rect.left - pos[0], 0, pos[0] - (rect.right - 1))
+    dy = max(rect.top - pos[1], 0, pos[1] - (rect.bottom - 1))
+    return float((dx * dx + dy * dy) ** 0.5)
+
+
+def pick_control(
+    pos: tuple[int, int],
+    controls: ControlRects,
+    viewport: Rect,
+    window_height: int,
+) -> str | None:
+    """
+    Work out which control a touch at pos is meant for.
+
+    Each control can be pressed from anywhere within a zone around it, not
+    only on its picture, since nothing else on the screen takes touches.
+    The D-pad's direction is taken from where the touch is relative to its
+    middle, so a thumb that strays past the end of an arm still presses
+    that direction. MENU's zone stops at the edge of the game, so taps on
+    the game don't open the menu by accident.
+
+    Parameters:
+        pos: Touch position in window coordinates.
+        controls: Where the controls are.
+        viewport: Where the game is drawn.
+        window_height: Height of the window.
+
+    Returns:
+        "up", "down", "left", "right", "a", "b", "start", or None.
+    """
+    reach = window_height * TOUCH_REACH
+    candidates = [
+        ("dpad", controls.dpad),
+        ("a", controls.a_button),
+        ("b", controls.b_button),
+    ]
+    if not viewport.collidepoint(pos):
+        candidates.append(("start", controls.start_button))
+
+    best: str | None = None
+    best_distance = reach
+    for name, rect in candidates:
+        distance = _distance_to_rect(pos, rect)
+        if distance <= best_distance:
+            best, best_distance = name, distance
+
+    if best != "dpad":
+        return best
+
+    dpad = controls.dpad
+    dx = pos[0] - dpad.centerx
+    dy = pos[1] - dpad.centery
+    if (dx * dx + dy * dy) ** 0.5 < dpad.width * DPAD_DEAD_ZONE:
+        return None
+    if abs(dx) > abs(dy):
+        return "right" if dx > 0 else "left"
+    return "down" if dy > 0 else "up"

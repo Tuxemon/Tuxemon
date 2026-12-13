@@ -61,11 +61,13 @@ mkdir -p "$ANDROID_SDK_ROOT"
 mkdir -p "$HOME/.android"
 touch "$HOME/.android/repositories.cfg"
 
-# Sign every build with the same key so a new APK installs as an update
-# over the previous one. Without this, Gradle generates a fresh random
-# debug.keystore on each CI run and Android rejects the update.
+# Every build is signed with buildconfig/android/debug.keystore (see the
+# signing step after the build) so a new APK installs as an update over the
+# previous one. Copying it here as well is harmless, but Gradle does not
+# reliably pick it up, so it is not relied on.
 # Standard debug credentials: alias androiddebugkey, passwords "android".
-cp buildconfig/android/debug.keystore "$HOME/.android/debug.keystore"
+KEYSTORE="$PWD/buildconfig/android/debug.keystore"
+cp "$KEYSTORE" "$HOME/.android/debug.keystore"
 
 if [ ! -f "/tmp/$ANDROID_TOOLS_ZIP" ]; then
   wget -q -O "/tmp/$ANDROID_TOOLS_ZIP" \
@@ -114,9 +116,15 @@ p4a clean_recipe_build pydantic      2>/dev/null || true
 #             environment directly instead of a fresh isolated venv.
 #   Phase 3 — full build. hostpython3 is cached and now has Cython.
 
+# Android only installs an update if its versionCode is >= the installed one.
+# Use minutes since the Unix epoch so every build (CI or local) is newer than
+# the last. (p4a's default would be the same fixed number for every build.)
+NUMERIC_VERSION=$(( $(date +%s) / 60 ))
+
 P4A_FLAGS=(
   --name Tuxemon
   --version 0.4
+  --numeric-version "$NUMERIC_VERSION"
   --package=org.tuxemon.tuxemon
   --bootstrap=sdl2
   --private .
@@ -234,4 +242,31 @@ if [ -z "$latest_apk" ]; then
     exit 1
 fi
 mv "$latest_apk" dist/android/tuxemon-development.apk
-echo "APK written to dist/android/tuxemon-development.apk"
+
+# ── Sign with the committed keystore ─────────────────────────────────────────
+# Gradle signs debug builds with a debug key it generates itself, which is
+# different on every CI run, so Android refused to install a new build over an
+# old one ("App not installed") without uninstalling first. Re-sign with the
+# fixed key so every build has the same signature.
+BUILD_TOOLS="$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS_VERSION"
+"$BUILD_TOOLS/apksigner" sign \
+  --ks "$KEYSTORE" \
+  --ks-key-alias androiddebugkey \
+  --ks-pass pass:android \
+  --key-pass pass:android \
+  dist/android/tuxemon-development.apk
+rm -f dist/android/tuxemon-development.apk.idsig
+
+# Fail the build if the APK is not signed with the committed key.
+expected=$(keytool -list -v -keystore "$KEYSTORE" -storepass android \
+  -alias androiddebugkey | grep -m1 'SHA256:' | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')
+actual=$("$BUILD_TOOLS/apksigner" verify --print-certs \
+  dist/android/tuxemon-development.apk | grep -m1 'SHA-256 digest:' | awk '{print $NF}')
+echo "Expected signing cert SHA-256: $expected"
+echo "APK signing cert SHA-256:      $actual"
+if [ -z "$actual" ] || [ "$expected" != "$actual" ]; then
+  echo "ERROR: APK is not signed with buildconfig/android/debug.keystore"
+  exit 1
+fi
+
+echo "APK written to dist/android/tuxemon-development.apk (versionCode $NUMERIC_VERSION)"

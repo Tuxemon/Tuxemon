@@ -203,6 +203,48 @@ def test_draw_bars_resyncs_a_stale_exp_bar(combat_ui, graphics):
     assert exp_bar.value == 0.6
 
 
+def test_a_shrinking_exp_bar_does_not_leave_its_old_fill_behind(
+    combat_ui, graphics
+):
+    """
+    The EXP bar has no background colour, so it relies on the HUD being
+    wiped under it. Otherwise wrapping round to empty on a level-up leaves
+    the full bar painted on the HUD and it looks stuck at 100%.
+    """
+    from pygame import Rect, Surface
+
+    blank, fill = (0, 0, 0), (31, 239, 255)
+    base = Surface((40, 10))
+    base.fill(blank)
+    hud = MagicMock(player=True, image=base.copy(), base_image=base)
+    bar_rect = Rect(0, 0, 40, 10)
+    combat_ui.create_rect_for_bar = MagicMock(return_value=bar_rect)
+
+    monster = MagicMock()
+    monster.hp_ratio = 1.0
+    monster.experience_progress_percent = 1.0
+    combat_ui.get_hp_bar(monster).draw = MagicMock()
+    exp_bar = combat_ui.get_exp_bar(monster)
+
+    def draw(surface, rect):
+        # like Bar.draw with no bg colour: only the filled part is painted
+        if exp_bar.value > 0:
+            surface.fill(
+                fill, Rect(rect.x, rect.y, int(rect.w * exp_bar.value), rect.h)
+            )
+
+    exp_bar.draw = draw
+
+    combat_ui.draw_bars({monster: hud}, graphics)
+    assert tuple(hud.image.get_at((35, 5)))[:3] == fill
+
+    # wrapped round to a sliver of the next level
+    monster.experience_progress_percent = 0.1
+    combat_ui.draw_bars({monster: hud}, graphics)
+    assert tuple(hud.image.get_at((2, 5)))[:3] == fill
+    assert tuple(hud.image.get_at((35, 5)))[:3] == blank
+
+
 def _sweeps(start, target, levels):
     from tuxemon.states.combat_animations import CombatAnimations
 

@@ -55,6 +55,7 @@ class CombatBars:
                 # HP is not resynced here: damage lands well before
                 # check_party_hp animates it, and that pass covers every
                 # monster each round, so the bar corrects itself anyway.
+                self.restore_background(_sprite, rect)
                 self.get_hp_bar(monster).draw(_sprite.image, rect)
 
             # Always draw EXP bar for player if graphics available
@@ -68,7 +69,21 @@ class CombatBars:
                 )
                 exp_bar = self.get_exp_bar(monster)
                 self.resync(exp_bar, monster.experience_progress_percent)
+                self.restore_background(_sprite, rect)
                 exp_bar.draw(_sprite.image, rect)
+
+    @staticmethod
+    def restore_background(hud: Sprite, rect: Rect) -> None:
+        """
+        Wipe whatever was last drawn in ``rect`` back to the bare HUD.
+
+        Bars are painted straight onto the HUD image. The EXP bar has no
+        background colour to paint over its old fill, so without this a bar
+        that shrinks -- such as one wrapping round to empty on a level-up --
+        would leave its previous, longer fill showing and look stuck at full.
+        """
+        if hud.base_image is not None:
+            hud.image.blit(hud.base_image, rect, rect)
 
     def create_rect_for_bar(
         self,

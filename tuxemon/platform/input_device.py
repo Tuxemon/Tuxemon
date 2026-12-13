@@ -113,9 +113,24 @@ class ControllerOverlaySetup:
         config: TuxemonConfig,
         resolution: tuple[int, int],
     ) -> PygameTouchOverlayInput | None:
-        if config.controller.overlay:
+        import os
+
+        android_active = bool(os.environ.get("ANDROID_PRIVATE"))
+        if config.controller.overlay or android_active:
+            import pygame as pg
+
+            from tuxemon import prepare
+
+            # In the beside layout the controls are laid out on the whole
+            # window, not just the part the game draws in.
+            viewport = prepare.DISPLAY_CONTEXT.viewport
+            window = pg.display.get_surface()
+            if viewport is not None and window is not None:
+                resolution = window.get_size()
+            else:
+                viewport = None
             overlay = PygameTouchOverlayInput(
-                config.controller.transparency, resolution
+                config.controller.transparency, resolution, viewport
             )
             overlay.load()
             event_queue.set_input(0, 30, overlay)

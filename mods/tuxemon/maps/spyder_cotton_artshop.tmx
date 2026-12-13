@@ -285,13 +285,17 @@
     <property name="act02" value="lock_controls"/>
     <property name="act03" value="create_npc spyder_billie,16,6"/>
     <property name="act04" value="pathfind_to_char player,spyder_billie"/>
-    <property name="act05" value="translated_dialog spyder_cottonart_billie"/>
+    <property name="act05" value="char_face spyder_billie,player"/>
+    <property name="act06" value="char_face player,spyder_billie"/>
+    <property name="act07" value="translated_dialog spyder_cottonart_billie"/>
     <property name="act15" value="pathfind spyder_billie,2,10"/>
     <property name="act20" value="remove_npc spyder_billie"/>
     <property name="act25" value="set_variable artshop_billie:yes"/>
     <property name="act30" value="unlock_controls"/>
     <property name="cond1" value="not variable_set artshop_billie:yes"/>
     <property name="cond2" value="is char_at player"/>
+    <property name="cond3" value="is current_state WorldState"/>
+    <property name="cond4" value="not button_pressed INTERACT"/>
    </properties>
   </object>
   <object id="46" name="Create Starry" type="event" x="144" y="32" width="16" height="16">

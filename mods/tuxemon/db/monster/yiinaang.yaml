@@ -51,7 +51,7 @@ gender_weights:
   neuter: 1.0
 txmn_id: 146
 height: 200
-weight: 0.1
+weight: 0
 sounds:
   combat_call:
     sfx: sound_echo_gurgle_whoosh_1

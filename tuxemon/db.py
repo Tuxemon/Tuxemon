@@ -1256,8 +1256,16 @@ class MonsterModel(DataModel, BaseLookupModel, validate_assignment=True):
     slug: str = Field(..., description="The slug of the monster")
     species: str = Field(..., description="The species of monster")
     txmn_id: int = Field(..., description="The id of the monster")
-    height: float = Field(..., description="The height of the monster", gt=0.0)
-    weight: float = Field(..., description="The weight of the monster", gt=0.0)
+    height: float = Field(
+        ...,
+        description="The height of the monster (0 for monsters with no height)",
+        ge=0.0,
+    )
+    weight: float = Field(
+        ...,
+        description="The weight of the monster (0 for weightless monsters)",
+        ge=0.0,
+    )
     stage: EvolutionStage = Field(
         ..., description="The evolution stage of the monster"
     )
@@ -1278,7 +1286,7 @@ class MonsterModel(DataModel, BaseLookupModel, validate_assignment=True):
     tags: Sequence[str] = Field(..., description="The tags of the monster")
     catch_rate: float = Field(
         ...,
-        description="The catch rate of the monster",
+        description="The catch rate of the monster (0 means uncatchable)",
         ge=config_monster.catch_rate_range[0],
         le=config_monster.catch_rate_range[1],
     )

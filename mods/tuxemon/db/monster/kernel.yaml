@@ -50,7 +50,7 @@ gender_weights:
   neuter: 1.0
 txmn_id: 253
 height: 30
-weight: 0.1
+weight: 0
 sounds:
   combat_call:
     sfx: sound_terminal_03

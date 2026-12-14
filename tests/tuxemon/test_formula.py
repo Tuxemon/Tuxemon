@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0
 # Copyright (c) 2014-2026 William Edwards <shadowapex@gmail.com>, Benjamin Bean <superman2k5@gmail.com>
 import math
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
+from pydantic import ValidationError
 
 from tuxemon.database.rules import config_combat, config_monster
+from tuxemon.db import MonsterModel
 from tuxemon.element import Element, ElementTypesHandler
 from tuxemon.formula import (
     calculate_time_based_multiplier,
@@ -143,6 +145,58 @@ def test_set_height_randomness(height_env):
     mon, minor, major = height_env
     heights = [set_height(mon, 75) for _ in range(100)]
     assert len(set(heights)) >= 1
+
+
+# TestMonsterModelHeightWeight
+@pytest.fixture
+def monster_data():
+    data = {
+        "slug": "testmon",
+        "species": "test",
+        "txmn_id": 1,
+        "height": 0,
+        "weight": 0,
+        "stage": "basic",
+        "terrains": ["any"],
+        "shape": "blob",
+        "tags": [],
+        "catch_rate": 100,
+        "gender_weights": {"neuter": 1.0},
+        "lower_catch_resistance": 1.0,
+        "upper_catch_resistance": 1.0,
+        "sounds": {},
+        "moveset": [
+            {
+                "level_learned": 1,
+                "technique": "struggle",
+                "learning_method": "fallback",
+            }
+        ],
+    }
+    # skip resource/translation lookups, which need a loaded database
+    with patch("tuxemon.db.has", MagicMock()):
+        yield data
+
+
+def test_monster_model_zero_height_weight(monster_data):
+    model = MonsterModel.model_validate(monster_data)
+    assert model.height == 0
+    assert model.weight == 0
+    mon = MagicMock(spec=Monster, weight=0.0, height=0.0)
+    assert set_weight(mon, model.weight) == 0
+    assert set_height(mon, model.height) == 0
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        pytest.param("height", id="height"),
+        pytest.param("weight", id="weight"),
+    ],
+)
+def test_monster_model_negative_height_weight(monster_data, field):
+    with pytest.raises(ValidationError):
+        MonsterModel.model_validate({**monster_data, field: -0.1})
 
 
 # TestSimpleDamageMultiplier

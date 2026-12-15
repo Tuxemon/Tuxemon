@@ -53,6 +53,6 @@ sounds:
   faint_call:
     sfx: sound_spell_fire_06_faint
     volume: 1.5
-catch_rate: 100.0
+catch_rate: 0.0
 lower_catch_resistance: 0.95
 upper_catch_resistance: 1.05

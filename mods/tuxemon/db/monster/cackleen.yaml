@@ -58,7 +58,7 @@ gender_weights:
   neuter: 1.0
 txmn_id: 340
 height: 91
-weight: 40
+weight: 10
 sounds:
   combat_call:
     sfx: sound_yehehe

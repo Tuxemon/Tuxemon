@@ -445,7 +445,7 @@ msgid "surfboard"
 msgstr "Surfboard"
 
 msgid "surfboard_description"
-msgstr "From your Mom. It lets you travel faster."
+msgstr "From your Mom. It lets you travel over water."
 
 msgid "gold_pass"
 msgstr "Gold Pass"
@@ -1316,7 +1316,7 @@ msgid "shaft_badge_description"
 msgstr "Tuxemon purchased from Shaft require this badge to morph."
 
 msgid "booster_tech"
-msgstr "Tech Booster"
+msgstr "Booster Tech"
 
 msgid "booster_tech_description"
 msgstr ""
@@ -1327,13 +1327,13 @@ msgid "earth_booster"
 msgstr "Earth Booster"
 
 msgid "earth_booster_description"
-msgstr "It allows to morph an Earth type tuxemon into a different form."
+msgstr "It uses the power of Earth to morph a tuxemon into a different form."
 
 msgid "fire_booster"
 msgstr "Fire Booster"
 
 msgid "fire_booster_description"
-msgstr "It allows to morph a Fire type tuxemon into a different form."
+msgstr "It uses the power of Fire to morph a tuxemon into a different form."
 
 msgid "flintstone"
 msgstr "Flintstone"
@@ -1361,7 +1361,7 @@ msgid "metal_booster"
 msgstr "Metal Booster"
 
 msgid "metal_booster_description"
-msgstr "It allows to morph a Metal type tuxemon into a different form."
+msgstr "It uses the power of Metal to morph a tuxemon into a different form."
 
 msgid "miaow_milk"
 msgstr "Miaow Milk"
@@ -1435,13 +1435,13 @@ msgid "water_booster"
 msgstr "Water Booster"
 
 msgid "water_booster_description"
-msgstr "It allows to morph a Water type tuxemon into a different form."
+msgstr "It uses the power of Water to morph a tuxemon into a different form."
 
 msgid "wood_booster"
 msgstr "Wood Booster"
 
 msgid "wood_booster_description"
-msgstr "It allows to morph a Wood type tuxemon into a different form."
+msgstr "It uses the power of Wood to morph a tuxemon into a different form."
 
 msgid "xp_transmitter"
 msgstr "XP Transmitter"
@@ -2371,7 +2371,7 @@ msgid "noddingoff"
 msgstr "Nodding Off"
 
 msgid "poison"
-msgstr "Poison"
+msgstr "Poisoned"
 
 msgid "prickly"
 msgstr "Prickly"

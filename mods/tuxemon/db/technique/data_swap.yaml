@@ -7,7 +7,7 @@ effects:
   - simple
 speed: very_fast
 potency: 0.0
-power: 1.0
+power: 0.0
 range: special
 recharge: 1
 slug: data_swap

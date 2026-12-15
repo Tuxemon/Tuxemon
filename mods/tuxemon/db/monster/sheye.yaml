@@ -19,7 +19,7 @@ moveset:
 evolutions:
 - monster_slug: shrab
   bond:
-    comparison: greater_than
+    comparison: greater_or_equal
     value: 40
 history:
 - slug: sheye

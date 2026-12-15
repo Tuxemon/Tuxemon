@@ -29,7 +29,7 @@ moveset:
 - level_learned: 40
   technique: flower_bloom
 evolutions:
-- at_level: 32
+- at_level: 16
   monster_slug: toxiris
 history:
 - slug: rosarin

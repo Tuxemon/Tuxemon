@@ -30,7 +30,6 @@ moveset:
   technique: heavenly_desserts
 evolutions:
 - monster_slug: flummack
-  at_level: 32
   item:
     lima_pie: 1.0
 history:

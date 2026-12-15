@@ -27,7 +27,7 @@ moveset:
 - level_learned: 40
   technique: cutting_leaves
 evolutions:
-- at_level: 32
+- at_level: 18
   monster_slug: stegofor
 history:
 - slug: fordin

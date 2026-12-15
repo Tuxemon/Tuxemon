@@ -19,7 +19,7 @@ moveset:
 - level_learned: 25
   technique: fiery
 - level_learned: 31
-  technique: refresh
+  technique: sudden_glow
 - level_learned: 34
   technique: tsunami
 - level_learned: 37

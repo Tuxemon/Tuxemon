@@ -16,7 +16,7 @@ moveset:
   technique: sand_spray
 - level_learned: 19
   technique: insanity
-- level_learned: 25
+- level_learned: 22
   technique: lineage
 - level_learned: 28
   technique: staff_smash

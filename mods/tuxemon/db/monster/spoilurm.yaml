@@ -11,11 +11,11 @@ moveset:
 - level_learned: 4
   technique: web
 - level_learned: 7
-  technique: wing_tip
+  technique: chameleon
 - level_learned: 13
   technique: fester
 - level_learned: 16
-  technique: chameleon
+  technique: tonguespear
 - level_learned: 19
   technique: clock
 - level_learned: 25

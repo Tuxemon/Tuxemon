@@ -11,7 +11,7 @@ moveset:
 - level_learned: 7
   technique: mudslide
 - level_learned: 10
-  technique: glower
+  technique: slime
 - level_learned: 16
   technique: hallucinogen_spore
 - level_learned: 19
@@ -26,8 +26,6 @@ moveset:
   technique: damage_division
 - level_learned: 40
   technique: arcane_eye
-- level_learned: 46
-  technique: one_two
 - level_learned: 55
   technique: earthquake
 evolutions: []

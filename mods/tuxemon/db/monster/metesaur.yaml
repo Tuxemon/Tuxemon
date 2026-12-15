@@ -7,7 +7,7 @@ moveset:
 - level_learned: 1
   technique: peck
 - level_learned: 1
-  technique: fire_ball
+  technique: kindling_flame
 - level_learned: 4
   technique: sand_spray
 - level_learned: 7

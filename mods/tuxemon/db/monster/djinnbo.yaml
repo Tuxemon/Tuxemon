@@ -28,7 +28,7 @@ moveset:
   technique: flamethrower
 - level_learned: 40
   technique: thunderclap
-- level_learned: 40
+- level_learned: 55
   technique: shadow_blast
 evolutions: []
 history:

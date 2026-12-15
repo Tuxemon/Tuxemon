@@ -17,9 +17,9 @@ moveset:
 - level_learned: 28
   technique: needle
 - level_learned: 40
-  technique: woodsmash
-- level_learned: 55
   technique: thorn_burst
+- level_learned: 55
+  technique: woodsmash
 evolutions: []
 history:
 - slug: cacaburr

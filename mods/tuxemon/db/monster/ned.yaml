@@ -8,7 +8,7 @@ moveset:
   technique: punch
 - level_learned: 1
   technique: hammerhead
-- level_learned: 4
+- level_learned: 7
   technique: invictus
 - level_learned: 10
   technique: shadow_boxing

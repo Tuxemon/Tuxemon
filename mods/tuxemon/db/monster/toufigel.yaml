@@ -7,13 +7,13 @@ moveset:
 - level_learned: 1
   technique: ice_claw
 - level_learned: 1
-  technique: icicle_spear
+  technique: sand_spray
 - level_learned: 4
   technique: snowball
 - level_learned: 7
   technique: ram
 - level_learned: 13
-  technique: sand_spray
+  technique: icicle_spear
 - level_learned: 16
   technique: avalanche
 - level_learned: 19

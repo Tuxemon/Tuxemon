@@ -36,7 +36,9 @@ history:
   evolves_from:
   - marvillar
   evolves_into: []
-terrains: []
+terrains:
+- grassland
+- underground
 tags:
 - bug
 - shapeshifter

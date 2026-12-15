@@ -28,7 +28,8 @@ history:
   evolves_from:
   - duggot
   evolves_into: []
-terrains: []
+terrains:
+- woodland
 tags:
 - plant
 - toxic

@@ -38,7 +38,8 @@ history:
   evolves_from:
   - nostray
   evolves_into: []
-terrains: []
+terrains:
+- sea
 tags:
 - bite
 - water

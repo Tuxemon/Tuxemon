@@ -2881,7 +2881,7 @@ msgstr "Willkommen im Honorable Seagulls Pub!"
 msgid "taba_house3_owner1"
 msgstr "Willkommen im Thoughtful Leaf Inn!"
 
-msgid "wall_fire"
+msgid "wall_of_fire"
 msgstr "Feuerwand"
 
 msgid "sledgehammer_description"

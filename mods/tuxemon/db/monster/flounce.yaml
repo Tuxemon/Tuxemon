@@ -7,7 +7,7 @@ moveset:
 - level_learned: 1
   technique: fire_claw
 - level_learned: 1
-  technique: wall_fire
+  technique: wall_of_fire
 - level_learned: 4
   technique: canine
 - level_learned: 7

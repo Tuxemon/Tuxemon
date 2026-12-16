@@ -4212,13 +4212,13 @@ msgstr ""
 msgid "vorpal"
 msgstr "Vorpal"
 
-msgid "wall_fire_description"
+msgid "wall_of_fire_description"
 msgstr ""
 "The user conjures a fiery wall that both protects it and scorches the "
 "opponent."
 
-msgid "wall_fire"
-msgstr "Wall Fire"
+msgid "wall_of_fire"
+msgstr "Wall of Fire"
 
 msgid "wall_of_steel_description"
 msgstr "The user spins about, creating a biting, shielding wall of steel."

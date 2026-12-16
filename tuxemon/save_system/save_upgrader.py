@@ -62,7 +62,10 @@ MONSTER_RENAMES: dict[str, str] = {
     "axylightl": "axolightl",
     "gladiatorbug": "dynastor",
 }  # old: new
-TECHNIQUE_RENAMES: dict[str, str] = {"venom": "caustic_spray"}  # old: new
+TECHNIQUE_RENAMES: dict[str, str] = {
+    "venom": "caustic_spray",
+    "wall_fire": "wall_of_fire",
+}  # old: new
 
 
 def upgrade_from_v0_to_v1(save_data: dict[str, Any]) -> None:

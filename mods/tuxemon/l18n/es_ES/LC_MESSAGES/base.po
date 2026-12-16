@@ -4583,7 +4583,7 @@ msgstr "Víbora"
 msgid "vorpal"
 msgstr "Vorpal"
 
-msgid "wall_fire"
+msgid "wall_of_fire"
 msgstr "Pared de Fuego"
 
 msgid "wall_ice"

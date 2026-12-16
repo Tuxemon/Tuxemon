@@ -23,7 +23,7 @@ moveset:
 - level_learned: 28
   technique: chameleon
 - level_learned: 31
-  technique: wall_fire
+  technique: wall_of_fire
 - level_learned: 37
   technique: fire_shield
 - level_learned: 40

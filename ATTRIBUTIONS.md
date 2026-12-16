@@ -2030,8 +2030,8 @@ Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https:/
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["underwater_background.png"]
-Adapted by JaskRendix from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
-which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+Adapted by JaskRendix from ["Underwater Fantasy"](https://opengameart.org/content/underwater-fantasy) by ansimuz,
+which is licensed under [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 * ["valley_background.png"]
 Adapted by JaskRendix from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),

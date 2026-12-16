@@ -5,8 +5,8 @@ effects:
   parameters:
   - enemy_monster
   - '2'
-  - melee
-  - special
+  - range
+  - melee:touch:special
 speed: extremely_fast
 potency: 0.0
 power: 0.0

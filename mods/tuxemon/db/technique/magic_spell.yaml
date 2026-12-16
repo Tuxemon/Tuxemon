@@ -5,8 +5,8 @@ effects:
   parameters:
   - enemy_monster
   - '2'
-  - ranged
-  - special
+  - range
+  - ranged:reach:special
 speed: extremely_fast
 potency: 1
 power: 0

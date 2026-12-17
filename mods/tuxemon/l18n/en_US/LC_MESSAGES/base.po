@@ -1316,7 +1316,7 @@ msgid "shaft_badge_description"
 msgstr "Tuxemon purchased from Shaft require this badge to morph."
 
 msgid "booster_tech"
-msgstr "Tech Booster"
+msgstr "Booster Tech"
 
 msgid "booster_tech_description"
 msgstr ""
@@ -2317,7 +2317,7 @@ msgid "confused"
 msgstr "Confused"
 
 msgid "diehard"
-msgstr "Die Hard"
+msgstr "Diehard"
 
 msgid "dozing"
 msgstr "Dozing"

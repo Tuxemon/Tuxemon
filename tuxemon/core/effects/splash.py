@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tuxemon import formula
 from tuxemon.core.core_effect import CoreEffect, TechEffectResult
+from tuxemon.core.effects.damage import MULTI_TARGET_MODIFIER
 
 if TYPE_CHECKING:
     from tuxemon.monster.monster import Monster
@@ -21,7 +22,7 @@ class SplashEffect(CoreEffect):
 
     If the technique misses, the damage is reduced by dividing it with the
     specified divisor. Otherwise, full damage is applied to the technique's
-    targets.
+    targets. When more than one enemy is hit at once, damage is cut to 75%.
 
     **Parameters**
 
@@ -56,7 +57,7 @@ class SplashEffect(CoreEffect):
 
         enemy_side = session.client.combat_session.get_own_monsters(target)
         if sum(1 for m in targets if m in enemy_side) > 1:
-            damage = int(damage * 0.75)
+            damage = int(damage * MULTI_TARGET_MODIFIER)
 
         if targets:
             for monster in targets:

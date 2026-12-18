@@ -19,9 +19,9 @@ class SplashEffect(CoreEffect):
     """
     Applies the "splash" effect to a technique.
 
-    This effect distributes damage across multiple targets. If the technique
-    misses, the damage is reduced by dividing it with the specified divisor.
-    Otherwise, full damage is applied to all valid targets.
+    If the technique misses, the damage is reduced by dividing it with the
+    specified divisor. Otherwise, full damage is applied to the technique's
+    targets.
 
     **Parameters**
 

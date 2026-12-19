@@ -2161,6 +2161,9 @@ msgstr "{user} is hurt by {target}'s shield!"
 msgid "combat_state_spiky_hurt"
 msgstr "{target} is hurt by spikes!"
 
+msgid "combat_state_harpooned_hurt"
+msgstr "{target} is hurt by the harpoon!"
+
 msgid "combat_state_feedback_get"
 msgstr "{target} is turning ranged attacks back on the attacker."
 

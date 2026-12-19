@@ -7,6 +7,7 @@ import pytest
 from tuxemon.combat.session import CombatSession
 from tuxemon.core.core_effect import StatusEffectResult
 from tuxemon.core.effects.elemental_shield import ElementalShieldBackEffect
+from tuxemon.core.effects.harpooned import HarpoonedEffect
 from tuxemon.core.effects.prickly import PricklyBackEffect
 from tuxemon.core.effects.spiky import SpikyEffect
 from tuxemon.db import EffectPhase
@@ -23,6 +24,7 @@ def plain_text():
         "tuxemon.core.effects.prickly.T",
         "tuxemon.core.effects.elemental_shield.T",
         "tuxemon.core.effects.spiky.T",
+        "tuxemon.core.effects.harpooned.T",
     ]
     patches = [patch(t, fake) for t in targets]
     for p in patches:
@@ -120,21 +122,31 @@ def test_reflect_without_trigger_says_nothing(effect, tech_range):
     assert attacker.current_hp == 80
 
 
-def test_spiky_announces_damage_on_swap():
+SWAP_EFFECTS = [
+    pytest.param(SpikyEffect, "combat_state_spiky_hurt", id="spiky"),
+    pytest.param(
+        HarpoonedEffect, "combat_state_harpooned_hurt", id="harpooned"
+    ),
+]
+
+
+@pytest.mark.parametrize("effect_cls, key", SWAP_EFFECTS)
+def test_swap_damage_is_announced(effect_cls, key):
     host = make_monster("Host")
     status = make_status(host, EffectPhase.SWAP_MONSTER)
 
-    result = SpikyEffect(8).apply_status(MagicMock(), status)
+    result = effect_cls(8).apply_status(MagicMock(), status)
 
     assert host.current_hp == 70
-    assert result.extras == [("combat_state_spiky_hurt", {"target": "Host"})]
+    assert result.extras == [(key, {"target": "Host"})]
 
 
-def test_spiky_is_silent_outside_swap():
+@pytest.mark.parametrize("effect_cls, key", SWAP_EFFECTS)
+def test_swap_effect_is_silent_outside_swap(effect_cls, key):
     host = make_monster("Host")
     status = make_status(host, EffectPhase.PERFORM_STATUS)
 
-    result = SpikyEffect(8).apply_status(MagicMock(), status)
+    result = effect_cls(8).apply_status(MagicMock(), status)
 
     assert host.current_hp == 80
     assert result.extras == []

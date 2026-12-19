@@ -65,7 +65,6 @@ from tuxemon.menu.interface import MenuItem
 from tuxemon.monster.monster import Monster
 from tuxemon.monster.renderer import MonsterRenderer
 from tuxemon.platform.const import buttons
-from tuxemon.platform.const.sizes import PARTY_LIMIT
 from tuxemon.state.state import State
 from tuxemon.states.combat_animations import CombatAnimations
 from tuxemon.states.monster_menu import MonsterMenuState
@@ -757,7 +756,9 @@ class CombatState(CombatAnimations):
             success_header_text = ""
             if result_item.success:
                 success_header_text = T.translate("gotcha")
-                if len(user.monsters) >= PARTY_LIMIT:
+                # The capture has already placed the monster, so check
+                # where it went rather than how full the party is.
+                if target not in user.monsters:
                     success_text = T.format(
                         "gotcha_kennel", {"name": target.name}
                     )

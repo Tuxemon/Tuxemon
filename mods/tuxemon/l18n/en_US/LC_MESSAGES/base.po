@@ -2152,6 +2152,15 @@ msgstr "{target} puts up a flame shield."
 msgid "combat_state_prickly_get"
 msgstr "{target} is harmful to make contact with."
 
+msgid "combat_state_prickly_hurt"
+msgstr "{user} is hurt by {target}'s prickles!"
+
+msgid "combat_state_elemental_shield_hurt"
+msgstr "{user} is hurt by {target}'s shield!"
+
+msgid "combat_state_spiky_hurt"
+msgstr "{target} is hurt by spikes!"
+
 msgid "combat_state_feedback_get"
 msgstr "{target} is turning ranged attacks back on the attacker."
 

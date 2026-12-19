@@ -578,18 +578,23 @@ class CombatSession:
             mon.status.remove_bonded_statuses(session)
 
         phase = EffectPhase.SWAP_MONSTER
+        messages: list[str] = []
 
         entry_status = monster.status.current_status
         if entry_status:
-            entry_status.use(session, phase)
+            messages.extend(entry_status.use(session, phase).extras)
 
         if removed:
             exit_status = removed.status.current_status
             if exit_status:
-                exit_status.use(session, phase)
+                messages.extend(exit_status.use(session, phase).extras)
 
         self.event_bus.publish(
-            "monster_added", player=player, monster=monster, removed=removed
+            "monster_added",
+            player=player,
+            monster=monster,
+            removed=removed,
+            messages=messages,
         )
 
     def pre_checking(

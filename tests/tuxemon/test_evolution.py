@@ -39,6 +39,9 @@ def evolution_context(monkeypatch):
 
     monkeypatch.setattr(Monster, "__init__", fake_monster_init)
     monkeypatch.setattr(Monster, "_init_assets", lambda self, db_data: None)
+    # some tests replace Monster.held_item outright; this puts it back
+    # afterwards so the change doesn't leak into later test modules
+    monkeypatch.setattr(Monster, "held_item", Monster.held_item)
 
     fake_species_data = MagicMock()
     fake_species_data.species = "test"
@@ -786,7 +789,7 @@ def test_deny_pending_evolution_calls_registry_and_resets_flags(
 
 
 def test_get_eligible_evolution_slug_requires_item_but_not_used(
-    evolution_context, monkeypatch
+    evolution_context,
 ):
     mon, player, evo = evolution_context
 
@@ -801,9 +804,7 @@ def test_get_eligible_evolution_slug_requires_item_but_not_used(
     registry.get_blocked.return_value = []
     player.evolution_registry = registry
 
-    monkeypatch.setattr(
-        type(mon), "held_item", PropertyMock(return_value=None)
-    )
+    type(mon).held_item = PropertyMock(return_value=None)
     slug = evo.get_eligible_evolution_slug(EvolutionContext(use_item=False))
     assert slug is None
 

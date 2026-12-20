@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import final
 
 from tuxemon.combat.combat_context import (
@@ -11,7 +11,7 @@ from tuxemon.combat.combat_context import (
     CombatContext,
     CombatType,
 )
-from tuxemon.combat.utils import check_battle_legal
+from tuxemon.combat.utils import battle_in_progress, check_battle_legal
 from tuxemon.event.eventaction import EventAction
 from tuxemon.platform.const.sizes import MONSTERS_DOUBLE
 from tuxemon.session import Session
@@ -40,8 +40,19 @@ class StartDoubleBattleAction(EventAction):
     character1: str
     character2: str | None = None
     music: str | None = None
+    _waiting: bool = field(default=False, init=False)
 
     def start(self, session: Session) -> None:
+        # Never stack a second CombatState on top of a running or queued
+        # one: the hidden battle underneath would keep updating. Wait for
+        # it to finish instead.
+        if battle_in_progress(session):
+            logger.info("Another battle is in progress, waiting to start.")
+            self._waiting = True
+            return
+        self._begin(session)
+
+    def _begin(self, session: Session) -> None:
         self.character2 = self.character2 or "player"
 
         character1 = session.client.get_npc(self.character1)
@@ -98,5 +109,12 @@ class StartDoubleBattleAction(EventAction):
             session.client.current_music.play(filename)
 
     def update(self, session: Session, dt: float) -> None:
+        if self._waiting:
+            if battle_in_progress(session):
+                return
+            self._waiting = False
+            self._begin(session)
+            if self.done:
+                return
         if "CombatState" not in session.client.active_state_names:
             self.stop()

@@ -11,7 +11,11 @@ from tuxemon.combat.combat_context import (
     CombatContext,
     CombatType,
 )
-from tuxemon.combat.utils import check_battle_legal, check_repellent
+from tuxemon.combat.utils import (
+    check_battle_legal,
+    check_repellent,
+    wild_encounter_blocked,
+)
 from tuxemon.event.eventaction import EventAction
 from tuxemon.graphics import ColorLike, string_to_colorlike
 from tuxemon.item.item import Item
@@ -64,6 +68,10 @@ class RandomEncounterAction(EventAction):
 
         if check_repellent(player):
             logger.info("Repellent active, skipping encounter.")
+            self.stop()
+            return
+
+        if wild_encounter_blocked(session):
             self.stop()
             return
 

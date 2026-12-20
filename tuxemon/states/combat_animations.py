@@ -905,7 +905,9 @@ class CombatAnimations(Menu[None], ABC):
 
             def kill_monster() -> None:
                 self.sprite_map.remove_sprite(monster)
+                self.status_icons.remove_monster_icons(monster)
                 self.hud_manager.delete_hud(monster)
+                self.bars.remove_monster(monster)
 
             self.task(kill_monster, interval=2 + num_shakes)
 

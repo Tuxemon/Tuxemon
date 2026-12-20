@@ -1195,6 +1195,12 @@ msgstr "TM: Vorpal"
 msgid "tm_vorpal_description"
 msgstr "Technique Manual that teaches the Vorpal technique."
 
+msgid "tm_magnetic_body"
+msgstr "TM: Magnetic Body"
+
+msgid "tm_magnetic_body_description"
+msgstr "Technique Manual that teaches the Magnetic Body technique."
+
 msgid "tm_blossom"
 msgstr "TM: Blossom"
 

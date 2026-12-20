@@ -403,7 +403,7 @@
     price: 2000
   - cost: 400
     inventory: 1
-    slug: tm_vorpal
+    slug: tm_magnetic_body
     price: 2000
   - cost: 400
     inventory: 1

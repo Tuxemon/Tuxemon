@@ -492,21 +492,29 @@ class CombatSession:
                 monster.locked_turns_left = 0
                 monster.locked_move = None
 
-    def check_decisions(self, session: Session) -> None:
+    def check_decisions(self, session: Session) -> list[str]:
+        """
+        Runs held items and the decision phase of statuses for every
+        monster on the field, returning any messages the held items
+        produced (e.g. a status gained from a ``Die``).
+        """
+        messages: list[str] = []
         for player in list(self.active_players):
             monsters = self.field_monsters.get_monsters(player)
             for monster in monsters:
-                self.use_held_item(session, player, monster)
+                messages.extend(self.use_held_item(session, player, monster))
                 status = monster.status.current_status
                 if status:
                     status.use(session, EffectPhase.ON_DECISION)
+        return messages
 
     def use_held_item(
         self, session: Session, player: NPC, monster: Monster
-    ) -> None:
+    ) -> list[str]:
         """
         Fires a monster's held item for this turn, if the use-time gate lets
-        it and the item has uses left in this battle.
+        it and the item has uses left in this battle, and returns what to
+        tell the player about it.
 
         A consumable item is used up the moment it fires: it leaves the
         monster for good and isn't given back to the bag, keeping the boost
@@ -522,26 +530,30 @@ class CombatSession:
         boosts are recorded against the monster rather than the item (see
         ``TemporaryStatBoosts``), so they outlive the item either way.
 
-        The firing is only announced when the player couldn't have seen it
-        coming (see ``Item.announces_hold_use``) or when it used the item
+        The firing is announced in full when the player couldn't have seen
+        it coming (see ``Item.announces_hold_use``) or when it used the item
         up. A permanent passive fires every single turn and would otherwise
-        say so every single turn.
+        say so every single turn, so it only passes on what its effect
+        reported, which is usually nothing (a Die's roll on the first turn
+        is the exception).
         """
         held_item = monster.held_item
         if held_item is None:
-            return
+            return []
 
         budget = held_item.hold_uses_per_battle
         if budget > 0 and self.get_held_item_uses(monster) >= budget:
-            return
+            return []
 
         if not held_item.validate_held_use(session, monster):
-            return
+            return []
 
         result = held_item.use(session, player, monster)
         consumed = held_item.should_consume(result)
         if consumed or held_item.announces_hold_use:
-            self.announce_held_item(held_item, monster, result)
+            lines = self.describe_held_item(held_item, monster, result)
+        else:
+            lines = [T.translate(extra) for extra in result.extras]
 
         # Held items fire during the decision phase, outside the action
         # queue, so none of the redraws that follow a queued action run for
@@ -554,7 +566,7 @@ class CombatSession:
             monster.consume_held_item()
             self.reset_held_item_uses(monster)
             logger.info(f"{monster.name} used up its {held_item.name}")
-            return
+            return lines
 
         if budget > 0:
             used = self.spend_held_item_use(monster)
@@ -563,23 +575,19 @@ class CombatSession:
                     f"{held_item.name} spent its {budget} use(s) for this "
                     f"battle on {monster.name}"
                 )
+        return lines
 
-    def announce_held_item(
+    def describe_held_item(
         self, item: Item, monster: Monster, result: ItemEffectResult
-    ) -> None:
+    ) -> list[str]:
         """
-        Tells the player a held item fired.
+        The lines telling the player a held item fired.
 
         The message says what happened, not just that something did, the way
         an item used out of the bag does (see ``_handle_npc_item``): the item
         line, then what it did to the holder. The effect's own lines are
         preferred when it has any, because they are the specific ones; the
         item's success or failure line is the fallback.
-
-        The message goes through the text animation queue rather than
-        alerting straight away, so that two held items firing on the same
-        turn are read one after the other instead of the second overwriting
-        the first.
         """
         context = {
             "user": monster.name,
@@ -594,10 +602,7 @@ class CombatSession:
             if template:
                 outcome = [T.format(template, context)]
         lines.extend(line for line in outcome if line)
-
-        self.event_bus.publish(
-            "queue_combat_message", message="\n".join(lines)
-        )
+        return lines
 
     def get_held_item_uses(self, monster: Monster) -> int:
         """

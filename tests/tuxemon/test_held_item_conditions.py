@@ -263,12 +263,12 @@ def test_firing_announces_itself_and_refreshes_the_hp_bar(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
+    messages = combat.check_decisions(session)
 
     published = [
         call.args[0] for call in combat.event_bus.publish.call_args_list
     ]
-    assert "queue_combat_message" in published
+    assert messages
     assert "update_monster_hp" in published
 
 
@@ -280,14 +280,8 @@ def test_announcement_names_the_monster_and_the_item(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
+    message = "\n".join(combat.check_decisions(session))
 
-    dialog = next(
-        call
-        for call in combat.event_bus.publish.call_args_list
-        if call.args[0] == "queue_combat_message"
-    )
-    message = dialog.kwargs["message"]
     assert monster.name in message
     assert item.name in message
 
@@ -320,8 +314,8 @@ def test_a_gated_item_announces_nothing(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
 
+    assert combat.check_decisions(session) == []
     combat.event_bus.publish.assert_not_called()
 
 
@@ -340,20 +334,43 @@ def test_a_permanent_passive_fires_silently(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
+    messages = combat.check_decisions(session)
 
     item.use.assert_called_once_with(session, player, monster)
+    assert messages == []
     published = [
         call.args[0] for call in combat.event_bus.publish.call_args_list
     ]
     assert published == ["update_monster_hp"]
 
 
-def test_two_items_firing_together_queue_both_messages(monster, session):
+def test_a_permanent_passive_passes_on_what_its_effect_reported(
+    monster, session
+):
     """
-    In a double battle both holders can fire on the same turn. The messages
-    go through the text animation queue so the second doesn't replace the
-    first before it has been read.
+    A passive stays quiet about firing, but not about what came of it: a
+    Die's roll on the first turn reports the status it gave.
+    """
+    player = MagicMock()
+    player.party.is_fainted = False
+    item = make_item()
+    monster.equip_item(item)
+    item.use = MagicMock(
+        return_value=ItemEffectResult(
+            success=True, extras=["Rockat is enraged."]
+        )
+    )
+
+    combat = make_combat_session(player, monster)
+    combat.event_bus = MagicMock()
+
+    assert combat.check_decisions(session) == ["Rockat is enraged."]
+
+
+def test_two_items_firing_together_report_both_messages(monster, session):
+    """
+    In a double battle both holders can fire on the same turn; both are
+    reported, so the second doesn't replace the first.
     """
     player = MagicMock()
     player.party.is_fainted = False
@@ -367,14 +384,8 @@ def test_two_items_firing_together_queue_both_messages(monster, session):
         return_value=[monster, other]
     )
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
+    messages = combat.check_decisions(session)
 
-    messages = [
-        call.kwargs["message"]
-        for call in combat.event_bus.publish.call_args_list
-        if call.args[0] == "queue_combat_message"
-    ]
-    assert len(messages) == 2
     assert any(monster.name in m for m in messages)
     assert any(other.name in m for m in messages)
 
@@ -833,13 +844,8 @@ def test_a_non_consumable_item_is_still_never_used_up(monster, session):
 # --- announcement wording -------------------------------------------------
 
 
-def announced_message(combat) -> str:
-    dialog = next(
-        call
-        for call in combat.event_bus.publish.call_args_list
-        if call.args[0] == "queue_combat_message"
-    )
-    return str(dialog.kwargs["message"])
+def announced_message(combat, session) -> str:
+    return "\n".join(combat.check_decisions(session))
 
 
 def test_announcement_says_what_the_item_did(monster, session):
@@ -856,9 +862,7 @@ def test_announcement_says_what_the_item_did(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
-
-    message = announced_message(combat)
+    message = announced_message(combat, session)
     assert item.name in message
     assert f"{monster.name}'s health was restored." in message
 
@@ -878,9 +882,7 @@ def test_announcement_prefers_what_the_effect_reported(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
-
-    message = announced_message(combat)
+    message = announced_message(combat, session)
     assert "It was super effective!" in message
     assert "It worked!" not in message
 
@@ -895,6 +897,4 @@ def test_announcement_says_when_the_item_failed(monster, session):
 
     combat = make_combat_session(player, monster)
     combat.event_bus = MagicMock()
-    combat.check_decisions(session)
-
-    assert "It failed!" in announced_message(combat)
+    assert "It failed!" in announced_message(combat, session)

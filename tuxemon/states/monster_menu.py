@@ -279,13 +279,35 @@ class MonsterMenuHandler:
         if not item:
             return
 
-        # The monster gets its own single copy, not the bag's stack: sharing
-        # the stack would mean a held item that is used up takes another
-        # copy out of the bag with it.
-        equipped = monster.equip_item(item.split_off())
+        from tuxemon.item.item import Item
+
+        bag = self.party.owner.bag
+        held = monster.held_item
+
+        # equipping the same kind of item it already holds changes nothing
+        if held is None or held.slug != item.slug:
+            # the bag entry is a stack; the monster gets its own single item
+            # rather than the stack object itself, so the two never share
+            # quantity or identity
+            if item.quantity > 1:
+                to_equip = Item.create(item.slug)
+                to_equip.durability.current = item.durability.current
+            else:
+                to_equip = item
+
+            if bag.remove_item(item):
+                to_equip.set_quantity(1)
+                previous = monster.unequip_item()
+                if monster.equip_item(to_equip):
+                    if previous:
+                        bag.add_item(previous)
+                else:
+                    # couldn't hold it: put everything back as it was
+                    bag.add_item(to_equip)
+                    if previous:
+                        monster.equip_item(previous)
+
         self.client.remove_state_by_name("ItemMenuState")
-        if equipped:
-            self.party.owner.bag.remove_item(item)
         self.monster_menu.refresh_menu_items()
 
     def swap_items(self, mon_a: Monster, mon_b: Monster) -> None:

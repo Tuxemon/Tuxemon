@@ -102,6 +102,7 @@ EVENT_HANDLERS: dict[str, str] = {
     "mirror_effect": "_on_mirror_effect",
     "status_applied": "_on_status_applied",
     "update_party_hud": "_on_update_party_hud",
+    "update_monster_hp": "_on_update_monster_hp",
     "clean_combat": "_on_clean_combat",
     "monster_needed": "_on_monster_needed",
     "update_sprite_position": "_on_update_sprite_position",
@@ -269,7 +270,13 @@ class CombatState(CombatAnimations):
         elif phase == CombatPhase.DECISION:
             self.event_bus.publish("status_applied")
             self.event_bus.publish("update_party_hud")
-            c_session.check_decisions(self.session)
+            messages = c_session.check_decisions(self.session)
+            if messages:
+                message = "\n".join(T.translate(m) for m in messages)
+                self.text_anim.add_text_animation(
+                    partial(self.dialog.alert, message, self.text_area),
+                    self.text_anim.compute_text_anim_time(message),
+                )
             if not self._decision_queue:
                 c_session.initialize_hit_chances()
                 self.process_player_decisions()
@@ -328,8 +335,9 @@ class CombatState(CombatAnimations):
         * Do not test conditions to change phase
         """
         if self.phase == CombatPhase.DECISION:
-            # show monster action menu for human players
-            if self._decision_queue:
+            # show monster action menu for human players, once any
+            # messages from the start of the phase have been read
+            if self._decision_queue and not self.text_anim.is_animating():
                 active_names = {s.name for s in self.client.active_states}
                 if "MainCombatMenuState" not in active_names:
                     self.handle_pending_actions(self._decision_queue, 1)
@@ -1119,6 +1127,9 @@ class CombatState(CombatAnimations):
 
     def _on_update_party_hud(self) -> None:
         self.animate_update_party_hud()
+
+    def _on_update_monster_hp(self, monster: Monster) -> None:
+        self.animate_hp(monster)
 
     def _on_combat_dialog(
         self, message: str, dialog_speed: str = CONFIG.dialog_speed

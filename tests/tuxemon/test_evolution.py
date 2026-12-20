@@ -39,6 +39,9 @@ def evolution_context(monkeypatch):
 
     monkeypatch.setattr(Monster, "__init__", fake_monster_init)
     monkeypatch.setattr(Monster, "_init_assets", lambda self, db_data: None)
+    # some tests replace Monster.held_item outright; this puts it back
+    # afterwards so the change doesn't leak into later test modules
+    monkeypatch.setattr(Monster, "held_item", Monster.held_item)
 
     fake_species_data = MagicMock()
     fake_species_data.species = "test"
@@ -806,7 +809,9 @@ def test_get_eligible_evolution_slug_requires_item_but_not_used(
     assert slug is None
 
 
-def test_get_eligible_evolution_slug_held_item_blocks(evolution_context):
+def test_get_eligible_evolution_slug_held_item_blocks(
+    evolution_context, monkeypatch
+):
     mon, player, evo = evolution_context
 
     evolution_item = MonsterEvolutionItemModel(monster_slug="rockat")
@@ -821,12 +826,14 @@ def test_get_eligible_evolution_slug_held_item_blocks(evolution_context):
 
     blocker = MagicMock()
     blocker.behaviors.block_evolution = True
-    type(mon).held_item = PropertyMock(return_value=blocker)
+    monkeypatch.setattr(
+        type(mon), "held_item", PropertyMock(return_value=blocker)
+    )
     slug = evo.get_eligible_evolution_slug()
     assert slug is None
 
 
-def test_get_eligible_evolution_slug_blocked(evolution_context):
+def test_get_eligible_evolution_slug_blocked(evolution_context, monkeypatch):
     mon, player, evo = evolution_context
 
     evolution_item = MonsterEvolutionItemModel(monster_slug="rockat")
@@ -839,12 +846,14 @@ def test_get_eligible_evolution_slug_blocked(evolution_context):
     registry.get_blocked.return_value = ["rockat"]
     player.evolution_registry = registry
 
-    type(mon).held_item = PropertyMock(return_value=None)
+    monkeypatch.setattr(
+        type(mon), "held_item", PropertyMock(return_value=None)
+    )
     slug = evo.get_eligible_evolution_slug()
     assert slug is None
 
 
-def test_get_eligible_evolution_slug(evolution_context):
+def test_get_eligible_evolution_slug(evolution_context, monkeypatch):
     mon, player, evo = evolution_context
 
     evolution_item = MonsterEvolutionItemModel.model_construct(
@@ -859,6 +868,8 @@ def test_get_eligible_evolution_slug(evolution_context):
     registry.get_blocked.return_value = []
     player.evolution_registry = registry
 
-    type(mon).held_item = PropertyMock(return_value=None)
+    monkeypatch.setattr(
+        type(mon), "held_item", PropertyMock(return_value=None)
+    )
     slug = evo.get_eligible_evolution_slug()
     assert slug == "rockat"

@@ -43,6 +43,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from pygame.rect import Rect
 
+from tuxemon import formula
 from tuxemon.ai.manager import AIManager
 from tuxemon.animation_entity import AnimationManager
 from tuxemon.combat.combat_context import CombatContext
@@ -768,9 +769,12 @@ class CombatState(CombatAnimations):
                 failure_text = ""
             else:
                 success_text = ""
-                failure_text = T.translate(
-                    f"captured_failed_{result_item.num_shakes}"
-                )
+                if formula.is_uncatchable(target):
+                    failure_text = T.translate("captured_failed_uncatchable")
+                else:
+                    failure_text = T.translate(
+                        f"captured_failed_{result_item.num_shakes}"
+                    )
 
             self.event_bus.publish(
                 "play_sound_combat",

@@ -400,6 +400,11 @@ def convert_mi(steps: float) -> float:
     return round(km * COEFF_MILES, 2)
 
 
+def is_uncatchable(target: Monster) -> bool:
+    """Returns True if the monster can never be captured (catch rate 0)."""
+    return target.catch_rate == 0
+
+
 def shake_check(
     target: Monster, status_modifier: float, tuxeball_modifier: float
 ) -> float:
@@ -412,8 +417,12 @@ def shake_check(
         tuxeball_modifier: Modifier based on the type of capture device.
 
     Returns:
-        The shake_check value.
+        The shake_check value (0.0 if the monster is uncatchable).
     """
+    if is_uncatchable(target):
+        logger.debug("target.catch_rate is 0: uncatchable")
+        return 0.0
+
     max_catch_rate = config_monster.catch_rate_range[1]
     shake_constant = config_capture.shake_constant
     shake_denominator = config_capture.shake_denominator
@@ -486,6 +495,10 @@ def capture(shake_check: float) -> tuple[bool, int]:
     """
     total_shakes = config_capture.total_shakes
     shake_divisor = config_capture.shake_divisor
+
+    # Uncatchable: break out on the first shake.
+    if shake_check <= 0:
+        return (False, 1)
 
     for i in range(0, total_shakes):
         random_num = random.randint(0, shake_divisor)

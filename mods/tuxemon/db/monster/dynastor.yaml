@@ -71,6 +71,6 @@ sounds:
   faint_call:
     sfx: sound_terminal_03_faint
     volume: 1.5
-catch_rate: 70.0
+catch_rate: 35.0
 lower_catch_resistance: 0.85
 upper_catch_resistance: 1.1

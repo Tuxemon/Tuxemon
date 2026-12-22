@@ -2258,6 +2258,9 @@ msgstr "Not this time! The capture failed."
 msgid "captured_failed_4"
 msgstr "So close! But the capture failed."
 
+msgid "captured_failed_uncatchable"
+msgstr "Species not recognised: Not possible to catch."
+
 msgid "gotcha"
 msgstr "Gotcha!"
 

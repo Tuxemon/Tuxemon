@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0
 # Copyright (c) 2014-2026 William Edwards <shadowapex@gmail.com>, Benjamin Bean <superman2k5@gmail.com>
+import math
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -8,6 +9,7 @@ from tuxemon.database.rules import config_capture
 from tuxemon.formula import (
     calculate_status_modifier,
     capture,
+    is_uncatchable,
     shake_check,
 )
 from tuxemon.monster.monster import Monster
@@ -157,6 +159,62 @@ def test_capture_edge_case_shake_check_max(
     captured, shakes = capture(shake_divisor)
     assert captured
     assert shakes == total_shakes
+
+
+# catch_rate 0 (uncatchable) tests
+
+
+def test_shake_check_catch_rate_zero(basic_target):
+    basic_target.catch_rate = 0
+    assert shake_check(basic_target, 1.0, 1.0) == 0.0
+
+
+@patch("random.randint")
+def test_capture_catch_rate_zero_always_fails(mock_randint, basic_target):
+    basic_target.catch_rate = 0
+    # even a perfect roll on every shake must not capture
+    mock_randint.return_value = 0
+    for status_modifier, tuxeball_modifier in ((1.0, 1.0), (10.0, 10.0)):
+        result = shake_check(basic_target, status_modifier, tuxeball_modifier)
+        assert capture(result) == (False, 1)
+
+
+@patch("random.randint")
+@patch("random.uniform")
+def test_capture_ordinary_catch_rate_unchanged(
+    mock_uniform, mock_randint, basic_target, total_shakes
+):
+    mock_uniform.return_value = 1.0
+    result = shake_check(basic_target, 1.0, 1.0)
+    # same value as the formula gave before catch_rate 0 was handled
+    cfg = config_capture
+    catch_check = (
+        (cfg.shake_hp_multiplier * 100 - cfg.shake_current_hp_multiplier * 50)
+        * 100
+        / (cfg.shake_hp_divisor * 100)
+    )
+    assert result == pytest.approx(
+        cfg.shake_constant
+        / (math.sqrt(math.sqrt(100 / catch_check)) * cfg.shake_denominator)
+    )
+    mock_randint.return_value = int(result)
+    assert capture(result) == (True, total_shakes)
+    mock_randint.return_value = int(result) + 1
+    assert capture(result) == (False, 1)
+
+
+@pytest.mark.parametrize(
+    "catch_rate,expected",
+    [
+        pytest.param(0, True, id="zero"),
+        pytest.param(0.0, True, id="zero_float"),
+        pytest.param(1, False, id="low"),
+        pytest.param(100, False, id="max"),
+    ],
+)
+def test_is_uncatchable(basic_target, catch_rate, expected):
+    basic_target.catch_rate = catch_rate
+    assert is_uncatchable(basic_target) is expected
 
 
 # calculate_status_modifier tests

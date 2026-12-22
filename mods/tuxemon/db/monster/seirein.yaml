@@ -65,7 +65,7 @@ gender_weights:
   neuter: 1.0
 txmn_id: 162
 height: 30
-weight: 0.1
+weight: 0
 sounds:
   combat_call:
     sfx: sound_teleport_02

@@ -269,7 +269,13 @@ class CombatState(CombatAnimations):
         elif phase == CombatPhase.DECISION:
             self.event_bus.publish("status_applied")
             self.event_bus.publish("update_party_hud")
-            c_session.check_decisions(self.session)
+            messages = c_session.check_decisions(self.session)
+            if messages:
+                message = "\n".join(T.translate(m) for m in messages)
+                self.text_anim.add_text_animation(
+                    partial(self.dialog.alert, message, self.text_area),
+                    self.text_anim.compute_text_anim_time(message),
+                )
             if not self._decision_queue:
                 c_session.initialize_hit_chances()
                 self.process_player_decisions()
@@ -328,8 +334,9 @@ class CombatState(CombatAnimations):
         * Do not test conditions to change phase
         """
         if self.phase == CombatPhase.DECISION:
-            # show monster action menu for human players
-            if self._decision_queue:
+            # show monster action menu for human players, once any
+            # messages from the start of the phase have been read
+            if self._decision_queue and not self.text_anim.is_animating():
                 active_names = {s.name for s in self.client.active_states}
                 if "MainCombatMenuState" not in active_names:
                     self.handle_pending_actions(self._decision_queue, 1)
@@ -427,6 +434,7 @@ class CombatState(CombatAnimations):
         self,
         player: NPC,
         monster: Monster,
+        messages: Sequence[str] = (),
     ) -> None:
         """
         Handles visual and UI updates when a monster is added to the battlefield.
@@ -434,6 +442,8 @@ class CombatState(CombatAnimations):
         Parameters:
             player: The player adding the monster.
             monster: The monster being added.
+            messages: Status messages to show once it is out, such as
+                damage taken from spikes on entry.
         """
         # Get capture device sprite
         capture_device = Item.create(monster.capture_device)
@@ -446,7 +456,9 @@ class CombatState(CombatAnimations):
         delay = self._entry_index * MONSTER_ENTRY_STAGGER
         self._entry_index += 1
 
-        release = partial(self._release_monster, player, monster, sprite)
+        release = partial(
+            self._release_monster, player, monster, sprite, messages
+        )
         if delay > 0:
             self.task(release, interval=delay)
         else:
@@ -457,14 +469,21 @@ class CombatState(CombatAnimations):
         player: NPC,
         monster: Monster,
         sprite: Sprite,
+        messages: Sequence[str] = (),
     ) -> None:
         """Animate a monster's release, reveal its HUD and announce a swap."""
         self.animate_monster_release(player, monster, sprite)
         self.update_hud(player, True, True)
 
+        lines: list[str] = []
         # Show combat swap message if not first turn
         if self.combat_session.turn > 1:
-            message = self.combat_session.get_message_swap(player, monster)
+            lines.append(
+                self.combat_session.get_message_swap(player, monster)
+            )
+        lines.extend(messages)
+        if lines:
+            message = "\n".join(lines)
             self.text_anim.add_text_animation(
                 partial(self.dialog.alert, message, self.text_area), 0
             )
@@ -830,11 +849,6 @@ class CombatState(CombatAnimations):
             if status.use_success:
                 template = status.use_success
                 message = T.format(template, context)
-            # first turn status
-            if status.nr_turn == 1 and status.gain_cond:
-                first_turn = status.gain_cond
-                first = T.format(first_turn, context)
-                message = first + "\n" + message
         # not successful statuses
         if not result.success:
             if status.use_failure:
@@ -842,13 +856,17 @@ class CombatState(CombatAnimations):
                 message = T.format(template, context)
         if result.extras:
             templates = [T.translate(extra) for extra in result.extras]
-            message = message + "\n" + "\n".join(templates)
-        if message:
-            action_time += self.text_anim.compute_text_anim_time(message)
-            self.text_anim.add_text_animation(
-                partial(self.dialog.alert, message, self.text_area),
-                action_time,
-            )
+            message = "\n".join([message, *templates] if message else templates)
+        if not message:
+            # Nothing to announce this round (e.g. a status whose text is
+            # shown when it is gained), so stay silent rather than playing
+            # its sound and animation on every turn.
+            return
+        action_time += self.text_anim.compute_text_anim_time(message)
+        self.text_anim.add_text_animation(
+            partial(self.dialog.alert, message, self.text_area),
+            action_time,
+        )
         if result.success:
             self.event_bus.publish(
                 "play_sound_combat",
@@ -1082,8 +1100,9 @@ class CombatState(CombatAnimations):
         player: NPC,
         monster: Monster,
         removed: Monster | None = None,
+        messages: Sequence[str] = (),
     ) -> None:
-        self.handle_monster_entry(player, monster)
+        self.handle_monster_entry(player, monster, messages)
 
     def _on_monster_needed(self, player: NPC, ask: bool = False) -> None:
         session = self.combat_session

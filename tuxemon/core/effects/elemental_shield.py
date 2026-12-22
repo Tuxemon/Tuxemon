@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tuxemon.core.core_effect import CoreEffect, StatusEffectResult
 from tuxemon.db import EffectPhase
+from tuxemon.locale.locale import T
 from tuxemon.monster.monster import Monster
 from tuxemon.technique.technique import Technique
 
@@ -68,6 +69,11 @@ class ElementalShieldBackEffect(CoreEffect):
         ):
             damage = host.hp // self.divisor
             action.user.current_hp = max(0, action.user.current_hp - damage)
-            return StatusEffectResult(name=status.name, success=True)
+            params = {"user": action.user.name, "target": host.name}
+            return StatusEffectResult(
+                name=status.name,
+                success=True,
+                extras=[T.format("combat_state_elemental_shield_hurt", params)],
+            )
 
         return StatusEffectResult(name=status.name, success=False)

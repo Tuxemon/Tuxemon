@@ -489,16 +489,24 @@ class CombatSession:
                 monster.locked_turns_left = 0
                 monster.locked_move = None
 
-    def check_decisions(self, session: Session) -> None:
+    def check_decisions(self, session: Session) -> list[str]:
+        """
+        Runs held items and the decision phase of statuses for every
+        monster on the field, returning any messages the held items
+        produced (e.g. a status gained from a ``Die``).
+        """
+        messages: list[str] = []
         for player in list(self.active_players):
             monsters = self.field_monsters.get_monsters(player)
             for monster in monsters:
                 held_item = monster.held_item
                 if held_item:
-                    held_item.use(session, player, monster)
+                    result = held_item.use(session, player, monster)
+                    messages.extend(result.extras)
                 status = monster.status.current_status
                 if status:
                     status.use(session, EffectPhase.ON_DECISION)
+        return messages
 
     def apply_statuses(self, session: Session) -> None:
         """
@@ -570,18 +578,23 @@ class CombatSession:
             mon.status.remove_bonded_statuses(session)
 
         phase = EffectPhase.SWAP_MONSTER
+        messages: list[str] = []
 
         entry_status = monster.status.current_status
         if entry_status:
-            entry_status.use(session, phase)
+            messages.extend(entry_status.use(session, phase).extras)
 
         if removed:
             exit_status = removed.status.current_status
             if exit_status:
-                exit_status.use(session, phase)
+                messages.extend(exit_status.use(session, phase).extras)
 
         self.event_bus.publish(
-            "monster_added", player=player, monster=monster, removed=removed
+            "monster_added",
+            player=player,
+            monster=monster,
+            removed=removed,
+            messages=messages,
         )
 
     def pre_checking(

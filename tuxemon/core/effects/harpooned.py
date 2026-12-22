@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tuxemon.core.core_effect import CoreEffect, StatusEffectResult
 from tuxemon.db import EffectPhase
+from tuxemon.locale.locale import T
 
 if TYPE_CHECKING:
     from tuxemon.session import Session
@@ -44,9 +45,15 @@ class HarpoonedEffect(CoreEffect):
         self, session: Session, status: Status
     ) -> StatusEffectResult:
         host = status.host
+        extras: list[str] = []
         if status.has_phase(EffectPhase.SWAP_MONSTER):
             damage = host.hp // self.divisor
             host.current_hp = max(0, host.current_hp - damage)
             if host.is_fainted:
                 host.current_hp = 0
-        return StatusEffectResult(name=status.name, success=True)
+            extras.append(
+                T.format("combat_state_harpooned_hurt", {"target": host.name})
+            )
+        return StatusEffectResult(
+            name=status.name, success=True, extras=extras
+        )

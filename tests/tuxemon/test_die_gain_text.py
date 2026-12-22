@@ -79,13 +79,22 @@ def test_die_no_gain_text_after_first_turn(session, host):
 
 def test_check_decisions_returns_held_item_messages(session, host):
     player = MagicMock()
-    host.held_item = MagicMock()
+    # An unconditional item with no limit on uses, in case held items are
+    # checked for those before they fire.
+    host.held_item = MagicMock(
+        hold_uses_per_battle=0, announces_hold_use=False
+    )
+    host.held_item.should_consume.return_value = False
     host.held_item.use.return_value.extras = ["Rockitten is enraged."]
-    combat = MagicMock()
-    combat.active_players = [player]
-    combat.field_monsters.get_monsters.return_value = [host]
+    player.party.is_fainted = False
+    combat = CombatSession()
+    combat.set_players([player, MagicMock()])
+    combat.field_monsters = MagicMock()
+    combat.field_monsters.get_monsters.side_effect = lambda owner: (
+        [host] if owner is player else []
+    )
 
-    messages = CombatSession.check_decisions(combat, session)
+    messages = combat.check_decisions(session)
 
     host.held_item.use.assert_called_once_with(session, player, host)
     assert messages == ["Rockitten is enraged."]

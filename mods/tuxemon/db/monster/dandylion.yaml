@@ -20,6 +20,8 @@ moveset:
   technique: one_two
 - level_learned: 31
   technique: all_in
+- level_learned: 40
+  technique: healing_herb
 evolutions: []
 history:
 - slug: dandylion

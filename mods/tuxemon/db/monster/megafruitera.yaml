@@ -24,8 +24,6 @@ moveset:
   technique: leaf_barrage
 - level_learned: 31
   technique: chameleon
-- level_learned: 37
-  technique: whirlwind
 - level_learned: 40
   technique: clairaudience
 evolutions:

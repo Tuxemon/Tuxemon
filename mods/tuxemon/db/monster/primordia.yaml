@@ -24,8 +24,10 @@ moveset:
   technique: firestorm
 - level_learned: 34
   technique: snowstorm
+- level_learned: 37
+  technique: combat_clone
 - level_learned: 40
-  technique: shooting_star
+  technique: damage_division
 evolutions: []
 history:
 - slug: primordia

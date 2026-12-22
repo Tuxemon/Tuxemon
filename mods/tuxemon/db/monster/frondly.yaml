@@ -5,12 +5,12 @@ moveset:
   technique: struggle
   learning_method: fallback
 - level_learned: 1
+  technique: radiance
+  learning_method: evolution
+- level_learned: 1
   technique: stick
 - level_learned: 1
   technique: clamp_on
-- level_learned: 1
-  technique: radiance
-  learning_method: evolution
 - level_learned: 7
   technique: mending
 - level_learned: 10

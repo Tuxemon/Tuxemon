@@ -7232,7 +7232,7 @@ msgstr "Vipère"
 msgid "vorpal"
 msgstr "Vorpal"
 
-msgid "wall_fire"
+msgid "wall_of_fire"
 msgstr "Mur Ardent"
 
 msgid "wall_ice"

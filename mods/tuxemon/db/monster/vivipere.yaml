@@ -18,7 +18,9 @@ evolutions:
 - monster_slug: vivicinder
   tech: salamander
 - monster_slug: viviphyta
-  element: wood
+  party_conditions:
+    monster_types:
+      wood: 1
 - monster_slug: viviteel
   at_level: 24
   gender: female

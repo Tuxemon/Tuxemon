@@ -25,8 +25,8 @@ evolutions:
     pyramidion: 0.5
 - monster_slug: mauai
   item:
+    ox_stick: 0.5
     fire_booster: 0.5
-    pyramidion: 0.5
 history:
 - slug: memnomnom
   stage: basic

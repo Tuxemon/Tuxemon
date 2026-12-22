@@ -3355,7 +3355,7 @@ msgstr "A porta de entrada para o Fondent!"
 msgid "taba_town_description"
 msgstr "Um refúgio pacífico!"
 
-msgid "wall_fire"
+msgid "wall_of_fire"
 msgstr "Muro de Fogo"
 
 msgid "webs_wind"

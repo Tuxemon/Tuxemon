@@ -28,6 +28,8 @@ moveset:
   technique: bubble_trap
 - level_learned: 40
   technique: constrict
+- level_learned: 55
+  technique: shadow_blast
 evolutions: []
 history:
 - slug: possessun

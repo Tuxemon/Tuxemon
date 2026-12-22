@@ -10,7 +10,7 @@ on_positive_status: replaced
 on_negative_status: replaced
 slug: charmed
 sort: meta
-cond_id: 25
+cond_id: 35
 use_failure: null
 use_success: combat_state_charmed_get
 gain_cond: null

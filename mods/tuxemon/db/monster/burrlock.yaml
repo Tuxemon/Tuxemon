@@ -1,5 +1,5 @@
 slug: burrlock
-species: biting_pear
+species: thorn
 moveset:
 - level_learned: 1
   technique: struggle
@@ -32,11 +32,14 @@ history:
   evolves_from:
   - burrlock
   evolves_into: []
-terrains: []
+terrains:
+- grassland
+- mountains
+- woodland
 tags:
 - plant
 - sharp
-shape: blob
+shape: sprite
 stage: basic
 types:
 - wood

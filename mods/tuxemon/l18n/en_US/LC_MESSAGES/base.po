@@ -445,7 +445,7 @@ msgid "surfboard"
 msgstr "Surfboard"
 
 msgid "surfboard_description"
-msgstr "From your Mom. It lets you travel faster."
+msgstr "From your Mom. It lets you travel over water."
 
 msgid "gold_pass"
 msgstr "Gold Pass"
@@ -1316,7 +1316,7 @@ msgid "shaft_badge_description"
 msgstr "Tuxemon purchased from Shaft require this badge to morph."
 
 msgid "booster_tech"
-msgstr "Tech Booster"
+msgstr "Booster Tech"
 
 msgid "booster_tech_description"
 msgstr ""
@@ -1327,13 +1327,13 @@ msgid "earth_booster"
 msgstr "Earth Booster"
 
 msgid "earth_booster_description"
-msgstr "It allows to morph an Earth type tuxemon into a different form."
+msgstr "It uses the power of Earth to morph a tuxemon into a different form."
 
 msgid "fire_booster"
 msgstr "Fire Booster"
 
 msgid "fire_booster_description"
-msgstr "It allows to morph a Fire type tuxemon into a different form."
+msgstr "It uses the power of Fire to morph a tuxemon into a different form."
 
 msgid "flintstone"
 msgstr "Flintstone"
@@ -1361,7 +1361,7 @@ msgid "metal_booster"
 msgstr "Metal Booster"
 
 msgid "metal_booster_description"
-msgstr "It allows to morph a Metal type tuxemon into a different form."
+msgstr "It uses the power of Metal to morph a tuxemon into a different form."
 
 msgid "miaow_milk"
 msgstr "Miaow Milk"
@@ -1435,13 +1435,13 @@ msgid "water_booster"
 msgstr "Water Booster"
 
 msgid "water_booster_description"
-msgstr "It allows to morph a Water type tuxemon into a different form."
+msgstr "It uses the power of Water to morph a tuxemon into a different form."
 
 msgid "wood_booster"
 msgstr "Wood Booster"
 
 msgid "wood_booster_description"
-msgstr "It allows to morph a Wood type tuxemon into a different form."
+msgstr "It uses the power of Wood to morph a tuxemon into a different form."
 
 msgid "xp_transmitter"
 msgstr "XP Transmitter"
@@ -2371,7 +2371,7 @@ msgid "noddingoff"
 msgstr "Nodding Off"
 
 msgid "poison"
-msgstr "Poison"
+msgstr "Poisoned"
 
 msgid "prickly"
 msgstr "Prickly"
@@ -4212,13 +4212,13 @@ msgstr ""
 msgid "vorpal"
 msgstr "Vorpal"
 
-msgid "wall_fire_description"
+msgid "wall_of_fire_description"
 msgstr ""
 "The user conjures a fiery wall that both protects it and scorches the "
 "opponent."
 
-msgid "wall_fire"
-msgstr "Wall Fire"
+msgid "wall_of_fire"
+msgstr "Wall of Fire"
 
 msgid "wall_of_steel_description"
 msgstr "The user spins about, creating a biting, shielding wall of steel."
@@ -5561,7 +5561,7 @@ msgid "burrlock"
 msgstr "Burrlock"
 
 msgid "bursa_description"
-msgstr "It rejects fire as basic, and produces only the fire of the mind."
+msgstr "It rejects fire as 'basic', and produces only the fire of the mind."
 
 msgid "bursa"
 msgstr "Bursa"
@@ -5831,6 +5831,9 @@ msgstr ""
 msgid "crustagu"
 msgstr "Crustagu"
 
+msgid "d0llf1n"
+msgstr "D0llf1n"
+
 msgid "dandicub_description"
 msgstr ""
 "After a litter is born, they float all over the world and never see their "
@@ -6078,6 +6081,9 @@ msgstr ""
 
 msgid "eyesore"
 msgstr "Eyesore"
+
+msgid "f7u1t3ra"
+msgstr "F7u1t3ra"
 
 msgid "fancair_description"
 msgstr ""
@@ -6635,6 +6641,9 @@ msgstr ""
 msgid "krokivip"
 msgstr "Krokivip"
 
+msgid "l3gk0"
+msgstr "L3gk0"
+
 msgid "lambert_description"
 msgstr ""
 "It is placed in its nut by its parent, who then sends it into the world."
@@ -7086,9 +7095,7 @@ msgid "pigabyte"
 msgstr "Pigabyte"
 
 msgid "pilthropus_description"
-msgstr ""
-"Found alongside Tuxemon such as RHINCUS, PILTHROPUS was one of the oldest "
-"Tuxemon able to create its own tools."
+msgstr "Found alongside Tuxemon such as Rhincus, Pilthropus is the oldest humanoid Tuxemon to date. They can create and wield crude stone tools."
 
 msgid "pilthropus"
 msgstr "Pilthropus"
@@ -7140,7 +7147,7 @@ msgid "potturney"
 msgstr "Potturney"
 
 msgid "primordia_description"
-msgstr "It is rumored to be the ancestor of all tuxemon."
+msgstr "It is rumored to be the ancestor of all Tuxemon."
 
 msgid "primordia"
 msgstr "Primordia"
@@ -7206,6 +7213,9 @@ msgstr ""
 
 msgid "qetzlrokilus"
 msgstr "Qetzlrokilus"
+
+msgid "r0ck1tt3n"
+msgstr "R0ck1tt3n"
 
 msgid "rabbitosaur_description"
 msgstr ""
@@ -8441,6 +8451,9 @@ msgstr "Drone"
 msgid "cat_dry_desert"
 msgstr "Dry Desert"
 
+msgid "cat_dung_pile"
+msgstr "Dung Pile"
+
 msgid "cat_echo"
 msgstr "Echo"
 
@@ -8924,6 +8937,9 @@ msgstr "Sand Pawn"
 msgid "cat_sand_rock"
 msgstr "Sand Rock"
 
+msgid "cat_sand_rook"
+msgstr "Sand Rook"
+
 msgid "cat_sand_scorpion"
 msgstr "Sand Scorpion"
 
@@ -9106,6 +9122,9 @@ msgstr "Tree Giraffe"
 
 msgid "cat_tropical"
 msgstr "Tropical"
+
+msgid "cat_two_headed_falcon"
+msgstr "Two-Headed Falcon"
 
 msgid "cat_unknown"
 msgstr "Unknown"

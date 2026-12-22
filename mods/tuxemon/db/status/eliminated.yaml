@@ -4,7 +4,7 @@ effects: []
 icon: gfx/ui/icons/status/icon_eliminated.png
 slug: eliminated
 sort: meta
-cond_id: 0
+cond_id: 99
 use_failure: null
 use_success: null
 gain_cond: null

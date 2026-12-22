@@ -5,7 +5,7 @@ moveset:
   technique: struggle
   learning_method: fallback
 - level_learned: 1
-  technique: thunderball
+  technique: gnaw
 - level_learned: 1
   technique: shadow_boxing
 - level_learned: 4

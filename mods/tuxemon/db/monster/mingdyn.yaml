@@ -19,7 +19,7 @@ moveset:
 - level_learned: 19
   technique: fire_claw
 - level_learned: 25
-  technique: wall_fire
+  technique: wall_of_fire
 - level_learned: 28
   technique: gold_digger
 - level_learned: 31

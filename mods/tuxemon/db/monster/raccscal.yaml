@@ -5,13 +5,13 @@ moveset:
   technique: struggle
   learning_method: fallback
 - level_learned: 1
-  technique: shuriken
+  technique: sand_spray
 - level_learned: 1
   technique: slice
 - level_learned: 4
   technique: constrict
 - level_learned: 7
-  technique: sand_spray
+  technique: shuriken
 - level_learned: 13
   technique: energy_claws
 - level_learned: 19

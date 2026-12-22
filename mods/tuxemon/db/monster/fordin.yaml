@@ -7,7 +7,7 @@ moveset:
 - level_learned: 1
   technique: spiky_strike
 - level_learned: 1
-  technique: tip
+  technique: roll
 - level_learned: 4
   technique: needle
 - level_learned: 7
@@ -27,7 +27,7 @@ moveset:
 - level_learned: 40
   technique: cutting_leaves
 evolutions:
-- at_level: 32
+- at_level: 18
   monster_slug: stegofor
 history:
 - slug: fordin
@@ -53,7 +53,7 @@ tags:
 - plant
 - shielded
 - healing
-shape: leviathan
+shape: landrace
 stage: basic
 types:
 - wood

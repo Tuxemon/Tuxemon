@@ -34,9 +34,9 @@ history:
   evolves_from:
   - nudiflot_male
   evolves_into: []
-terrains: []
-tags:
+terrains:
 - freshwater
+tags:
 - toxic
 shape: polliwog
 stage: basic

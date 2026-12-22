@@ -28,7 +28,11 @@ class CooldownModifierEffect(CoreEffect):
     - ``current_cooldown``: The number of turns to delay before the technique can be used
       again. Must be within ``RECHARGE_RANGE``.
     - ``parameter``: The technique attribute to check (e.g. ``category``, ``range``, etc.).
-    - ``value``: The expected attribute value (e.g. ``animal`` for category).
+    - ``value``: The attribute value, or several separated by ``:`` (e.g.
+      ``ranged:special`` for range). Techniques with one of these values are
+      left alone and all the others are affected. With ``types`` as the
+      parameter it is the other way round: only techniques of that type are
+      affected.
 
     **Example**
 
@@ -75,7 +79,7 @@ class CooldownModifierEffect(CoreEffect):
             moves_to_update = [
                 move
                 for move in moves_to_update
-                if not CommonCondition().check_parameter(
+                if not CommonCondition().check_parameter_in(
                     move, self.parameter, self.value
                 )
             ]

@@ -31,7 +31,7 @@ moveset:
 evolutions:
 - monster_slug: fuzzina
   bond:
-    comparison: greater_than
+    comparison: greater_or_equal
     value: 80
 history:
 - slug: fuzzlet

@@ -28,6 +28,8 @@ moveset:
   technique: all_in
 - level_learned: 40
   technique: saber
+- level_learned: 49
+  technique: needle
 evolutions:
 - monster_slug: askylpaws
   item:

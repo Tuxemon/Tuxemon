@@ -1245,7 +1245,7 @@ msgstr "眼猫"
 msgid "torch"
 msgstr "火炬攻击"
 
-msgid "wall_fire"
+msgid "wall_of_fire"
 msgstr "火墙"
 
 msgid "route1_sanglorian"

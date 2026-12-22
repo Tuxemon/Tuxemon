@@ -7,7 +7,7 @@ moveset:
 - level_learned: 1
   technique: spiky_strike
 - level_learned: 1
-  technique: tip
+  technique: roll
 - level_learned: 4
   technique: needle
 - level_learned: 7

@@ -23,12 +23,12 @@ moveset:
 - level_learned: 28
   technique: magma
 - level_learned: 31
-  technique: wall_fire
+  technique: wall_of_fire
 - level_learned: 37
   technique: flamethrower
 - level_learned: 40
   technique: thunderclap
-- level_learned: 40
+- level_learned: 55
   technique: shadow_blast
 evolutions: []
 history:

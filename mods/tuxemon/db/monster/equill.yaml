@@ -13,10 +13,10 @@ moveset:
 - level_learned: 10
   technique: mudslide
 - level_learned: 19
-  technique: earthquake
+  technique: infectious_bite
 - level_learned: 31
   technique: energy_beam
-- level_learned: 40
+- level_learned: 45
   technique: shadow_blast
 evolutions:
 - at_level: 55

@@ -15,7 +15,7 @@ potency: 0.8
 power: 1.9
 range: reach
 recharge: 3
-slug: wall_fire
+slug: wall_of_fire
 sort: damage
 modifiers: []
 behaviors: {}

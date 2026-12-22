@@ -1,5 +1,5 @@
 slug: pairagrin
-species: bird
+species: two_headed_falcon
 moveset:
 - level_learned: 1
   technique: struggle
@@ -22,6 +22,8 @@ moveset:
   technique: peregrine
 - level_learned: 40
   technique: one_two
+- level_learned: 55
+  technique: ten_thousand_feathers
 evolutions:
 - at_level: 26
   monster_slug: pairagrim

@@ -21,7 +21,7 @@ evolutions:
   monster_slug: myrmison
   variables:
   - key: daytime
-    value: 'false'
+    value: 'true'
 history:
 - slug: shull
   stage: stage1

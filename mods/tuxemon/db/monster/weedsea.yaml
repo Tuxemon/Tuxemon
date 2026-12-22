@@ -14,7 +14,7 @@ moveset:
   technique: flood
 - level_learned: 13
   technique: stabilo
-- level_learned: 19
+- level_learned: 18
   technique: nest
 - level_learned: 25
   technique: water_blast

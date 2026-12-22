@@ -14,8 +14,6 @@ moveset:
   technique: roll
 - level_learned: 19
   technique: sunburst
-- level_learned: 22
-  technique: roll
 - level_learned: 40
   technique: supernova
 - level_learned: 46

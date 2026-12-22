@@ -1,5 +1,5 @@
 slug: cacaburr
-species: biting_pear
+species: thistle
 moveset:
 - level_learned: 1
   technique: struggle
@@ -17,9 +17,9 @@ moveset:
 - level_learned: 28
   technique: needle
 - level_learned: 40
-  technique: woodsmash
-- level_learned: 55
   technique: thorn_burst
+- level_learned: 55
+  technique: woodsmash
 evolutions: []
 history:
 - slug: cacaburr
@@ -32,7 +32,11 @@ history:
   evolves_from: []
   evolves_into:
   - cacaburr
-terrains: []
+terrains:
+- boreal_snow
+- grassland
+- mountains
+- woodland
 tags:
 - plant
 - sharp

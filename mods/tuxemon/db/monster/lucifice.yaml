@@ -5,7 +5,7 @@ moveset:
   technique: struggle
   learning_method: fallback
 - level_learned: 1
-  technique: ice_claw
+  technique: frostbite
 - level_learned: 1
   technique: goad
 - level_learned: 4

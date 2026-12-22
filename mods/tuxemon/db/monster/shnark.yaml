@@ -36,7 +36,8 @@ history:
   evolves_from: []
   evolves_into:
   - shnark
-terrains: []
+terrains:
+- sea
 tags:
 - bite
 - water

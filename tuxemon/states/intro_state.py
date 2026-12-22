@@ -14,7 +14,7 @@ from tuxemon.animation_entity import AnimationManager
 from tuxemon.db import LoopMode
 from tuxemon.locale.locale import T
 from tuxemon.menu.menu import PopUpMenu
-from tuxemon.platform.const.graphics import BLACK_COLOR, FONT_SIZE_ARBATA
+from tuxemon.platform.const.graphics import BLACK_COLOR
 from tuxemon.tools import transform_resource_filename
 
 if TYPE_CHECKING:
@@ -63,15 +63,20 @@ class IntroState(PopUpMenu[Callable[[], None]]):
         The text is drawn at Arbata's native size (one font pixel per nominal
         pixel) without antialiasing, and the result is scaled up by the
         whole-number screen scale with nearest-neighbour sampling so every
-        font pixel stays a crisp square.
+        font pixel stays a crisp square. Locales with their own font (e.g.
+        Chinese) aren't legible that small, so they are drawn full size.
         """
+        locale = self.client.config.locale
+        factor = max(1, int(self.client.context.scaling.scale_int(1)))
+        font_size = locale.arbata_font_size
+        if locale.has_own_font:
+            font_size, factor = font_size * factor, 1
         font_path = transform_resource_filename(
-            "font", self.client.config.locale.arbata_font_file
+            "font", locale.arbata_font_file
         )
-        font = Font(font_path, FONT_SIZE_ARBATA)
+        font = Font(font_path, font_size)
         native = font.render(text, False, self.font_color)
 
-        factor = max(1, int(self.client.context.scaling.scale_int(1)))
         return scale_surface(
             native, (native.get_width() * factor, native.get_height() * factor)
         )

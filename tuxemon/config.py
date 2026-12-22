@@ -18,6 +18,10 @@ from tuxemon.animation import Animation
 from tuxemon.constants import paths
 from tuxemon.database.yaml_utils import dump_yaml_io, load_yaml
 from tuxemon.platform.const import buttons, events
+from tuxemon.platform.const.graphics import (
+    FONT_SIZE_ARBATA,
+    FONT_SIZE_ARBATA_HAN,
+)
 
 Animation.default_transition = "out_quint"
 
@@ -479,8 +483,23 @@ class LocaleConfig:
         return self._model.minimal_font_file
 
     @property
+    def has_own_font(self) -> bool:
+        """Whether the locale's script (e.g. Chinese) needs its own font."""
+        return self.slug in LOCALE_FONT_MAP
+
+    @property
     def arbata_font_file(self) -> str:
+        """Arbata, or the locale's own font where Arbata lacks its script."""
+        if self.has_own_font:
+            return self.font_file
         return self._model.arbata_font_file
+
+    @property
+    def arbata_font_size(self) -> int:
+        """The size, in nominal px, to use arbata_font_file at."""
+        if self.has_own_font:
+            return FONT_SIZE_ARBATA_HAN
+        return FONT_SIZE_ARBATA
 
 
 class InputConfig:

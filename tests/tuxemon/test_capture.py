@@ -9,6 +9,7 @@ from tuxemon.database.rules import config_capture
 from tuxemon.formula import (
     calculate_status_modifier,
     capture,
+    is_uncatchable,
     shake_check,
 )
 from tuxemon.monster.monster import Monster
@@ -200,6 +201,20 @@ def test_capture_ordinary_catch_rate_unchanged(
     assert capture(result) == (True, total_shakes)
     mock_randint.return_value = int(result) + 1
     assert capture(result) == (False, 1)
+
+
+@pytest.mark.parametrize(
+    "catch_rate,expected",
+    [
+        pytest.param(0, True, id="zero"),
+        pytest.param(0.0, True, id="zero_float"),
+        pytest.param(1, False, id="low"),
+        pytest.param(100, False, id="max"),
+    ],
+)
+def test_is_uncatchable(basic_target, catch_rate, expected):
+    basic_target.catch_rate = catch_rate
+    assert is_uncatchable(basic_target) is expected
 
 
 # calculate_status_modifier tests

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0
 # Copyright (c) 2014-2026 William Edwards <shadowapex@gmail.com>, Benjamin Bean <superman2k5@gmail.com>
-from unittest.mock import ANY, Mock
+from unittest.mock import ANY, MagicMock, Mock, patch
 
 import pytest
 
@@ -15,6 +15,7 @@ from tuxemon.tuxepedia.manager import (
     TuxepediaManager,
     decode_tuxepedia,
     encode_tuxepedia,
+    is_excluded,
 )
 from tuxemon.tuxepedia.reporter import TuxepediaReporter
 
@@ -255,6 +256,71 @@ def test_reset(
         remove_seen_only=remove_seen_only,
         removed_monsters=ANY,
     )
+
+
+# Excluded species (threats)
+@pytest.fixture
+def threat_db():
+    """A database where 'xeon' is a threat and 'rockitten' is not."""
+    fake_db = MagicMock()
+    fake_db.database = {
+        "monster": {
+            "xeon": MagicMock(species="threat"),
+            "rockitten": MagicMock(species="dragon"),
+        }
+    }
+    with patch("tuxemon.database.runtime.db", fake_db):
+        yield fake_db
+
+
+@pytest.mark.parametrize(
+    "slug,expected",
+    [
+        pytest.param("xeon", True, id="threat"),
+        pytest.param("rockitten", False, id="ordinary"),
+        pytest.param("unknown", False, id="unknown"),
+    ],
+)
+def test_is_excluded(threat_db, slug, expected):
+    assert is_excluded(slug) is expected
+
+
+@pytest.mark.parametrize(
+    "register",
+    [
+        pytest.param("register_seen", id="seen"),
+        pytest.param("register_caught", id="caught"),
+        pytest.param("register_appearance", id="appearance"),
+    ],
+)
+def test_threat_not_registered(threat_db, manager, event_bus, register):
+    getattr(manager, register)("xeon")
+    assert not manager.is_registered("xeon")
+    assert manager.get_seen_count() == 0
+    assert manager.get_caught_count() == 0
+    event_bus.publish.assert_not_called()
+
+
+def test_threat_does_not_count(threat_db, manager):
+    manager.register_seen("xeon")
+    manager.register_caught("xeon")
+    manager.register_seen("rockitten")
+    manager.register_caught("rockitten")
+    assert manager.get_monsters() == ["rockitten"]
+    assert manager.get_caught_count() == 1
+
+
+def test_decode_drops_threats(threat_db, event_bus):
+    json_data = {
+        "xeon": {"status": "caught", "appearance_count": 1, "caught_count": 1},
+        "rockitten": {
+            "status": "seen",
+            "appearance_count": 1,
+            "caught_count": 0,
+        },
+    }
+    manager = decode_tuxepedia(json_data, event_bus)
+    assert manager.get_monsters() == ["rockitten"]
 
 
 # TestTuxepediaReporter

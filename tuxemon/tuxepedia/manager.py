@@ -20,6 +20,20 @@ EVENT_MONSTER_STATUS_UPDATED = "TUXEPEDIA_MONSTER_STATUS_UPDATED"
 EVENT_MONSTER_REMOVED = "TUXEPEDIA_MONSTER_REMOVED"
 EVENT_TUXEPEDIA_RESET = "TUXEPEDIA_RESET"
 
+# Species that are never recorded in the Tuxepedia (as seen or caught).
+EXCLUDED_SPECIES = frozenset({"threat"})
+
+
+def is_excluded(slug: str) -> bool:
+    """
+    Returns True if the monster belongs to a species the Tuxepedia ignores.
+    Unknown slugs are not excluded.
+    """
+    from tuxemon.database.runtime import db
+
+    monster = db.database.get("monster", {}).get(slug)
+    return getattr(monster, "species", None) in EXCLUDED_SPECIES
+
 
 @dataclass
 class MonsterEntry:
@@ -136,6 +150,8 @@ class TuxepediaManager:
 
     def register_appearance(self, slug: str) -> None:
         """Record an appearance without changing status."""
+        if is_excluded(slug):
+            return
         entry = self._data.get_entry_for_mutation(slug)
         if entry:
             entry.register_appearance()
@@ -152,6 +168,9 @@ class TuxepediaManager:
             self.register_seen(slug)
 
     def _apply_status(self, slug: str, status: SeenStatus) -> None:
+        if is_excluded(slug):
+            logger.debug(f"{slug} is excluded from the Tuxepedia")
+            return
         entry = self._data.get_entry_for_mutation(slug)
 
         if entry:
@@ -261,6 +280,9 @@ def decode_tuxepedia(
     loaded_entries: dict[str, MonsterEntry] = {}
     if json_data:
         for slug, entry_data in json_data.items():
+            # drop entries recorded by older saves
+            if is_excluded(slug):
+                continue
             loaded_entries[slug] = MonsterEntry(**entry_data)
 
     return TuxepediaManager(event_bus, initial_entries=loaded_entries)

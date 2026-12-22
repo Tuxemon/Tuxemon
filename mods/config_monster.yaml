@@ -16,7 +16,7 @@ max_moves: 4
 # Range for catch rate values (0 = impossible, 100 = guaranteed)
 catch_rate_range: [0, 100]
 
-# Range for catch resistance multipliers (higher = harder to catch)
+# Range for catch resistance multipliers (higher = easier to catch)
 catch_resistance_range: [0.0, 2.0]
 
 # Starting bond value when a monster is first obtained

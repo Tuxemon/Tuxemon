@@ -13,6 +13,7 @@ from tuxemon.combat.utils import (
     wild_encounter_blocked,
 )
 from tuxemon.db import ParameterizableRule
+from tuxemon.event.actions.random_battle import RandomBattleAction
 from tuxemon.event.actions.start_battle import StartBattleAction
 from tuxemon.event.running import RunningEvent
 
@@ -76,6 +77,11 @@ def test_trainer_battle_ignores_unrelated_events():
     assert not trainer_battle_pending(make_session(running=[event]))
 
 
+def test_trainer_battle_pending_before_random_battle():
+    event = make_running_event(["char_talk", "random_battle"])
+    assert trainer_battle_pending(make_session(running=[event]))
+
+
 def test_wild_encounter_blocked_by_trainer():
     event = make_running_event(TRAINER_SCRIPT)
     assert wild_encounter_blocked(make_session(running=[event]))
@@ -110,3 +116,39 @@ def test_start_battle_starts_immediately_when_free():
     with patch.object(StartBattleAction, "_begin") as begin:
         action.start(session)
         begin.assert_called_once_with(session)
+
+
+def test_random_battle_waits_for_running_battle():
+    session = make_session(states=["WorldState", "CombatState"])
+    action = RandomBattleAction(1, 5, 10)
+
+    with patch.object(RandomBattleAction, "_begin") as begin:
+        action.start(session)
+        begin.assert_not_called()
+
+        action.update(session, 0.1)
+        begin.assert_not_called()
+        assert not action.done
+
+        # The other battle ends.
+        session.client.active_state_names = ["WorldState"]
+        action.update(session, 0.1)
+        begin.assert_called_once_with(session)
+
+
+def test_random_battle_starts_immediately_when_free():
+    session = make_session(states=["WorldState"])
+    action = RandomBattleAction(1, 5, 10)
+
+    with patch.object(RandomBattleAction, "_begin") as begin:
+        action.start(session)
+        begin.assert_called_once_with(session)
+
+
+def test_random_battle_cleanup_while_waiting():
+    session = make_session(states=["CombatState"])
+    action = RandomBattleAction(1, 5, 10)
+
+    action.start(session)
+    action.cleanup(session)
+    session.client.npc_manager.remove_npc.assert_not_called()

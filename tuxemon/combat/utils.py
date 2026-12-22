@@ -25,7 +25,9 @@ if TYPE_CHECKING:
 logger = logging.getLogger()
 
 # Event actions that start a battle against a character (trainer).
-TRAINER_BATTLE_ACTIONS = frozenset({"start_battle", "start_double_battle"})
+TRAINER_BATTLE_ACTIONS = frozenset(
+    {"start_battle", "start_double_battle", "random_battle"}
+)
 
 
 def battle_in_progress(session: Session) -> bool:

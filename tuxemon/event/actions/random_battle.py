@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import final
 
 from tuxemon.combat.combat_context import (
@@ -12,7 +12,7 @@ from tuxemon.combat.combat_context import (
     CombatContext,
     CombatType,
 )
-from tuxemon.combat.utils import check_battle_legal
+from tuxemon.combat.utils import battle_in_progress, check_battle_legal
 from tuxemon.database.rules import config_monster
 from tuxemon.database.runtime import db
 from tuxemon.db import MonsterModel, NpcModel
@@ -46,8 +46,20 @@ class RandomBattleAction(EventAction):
     nr_txmns: int
     min_level: int
     max_level: int
+    opponent: NpcModel | None = field(default=None, init=False)
+    _waiting: bool = field(default=False, init=False)
 
     def start(self, session: Session) -> None:
+        # Never stack a second CombatState on top of a running or queued
+        # one: the hidden battle underneath would keep updating. Wait for
+        # it to finish instead.
+        if battle_in_progress(session):
+            logger.info("Another battle is in progress, waiting to start.")
+            self._waiting = True
+            return
+        self._begin(session)
+
+    def _begin(self, session: Session) -> None:
         MonsterModel.load_cache(db)
         self.monster_cache = MonsterModel.get_cache()
 
@@ -89,6 +101,7 @@ class RandomBattleAction(EventAction):
         )
 
     def _start_battle(self, session: Session) -> None:
+        assert self.opponent
         npc = session.client.get_npc(self.opponent.slug)
         if npc is None:
             logger.error(f"{self.opponent.slug} not found after creation.")
@@ -138,6 +151,13 @@ class RandomBattleAction(EventAction):
             session.client.current_music.play(sound.music)
 
     def update(self, session: Session, dt: float) -> None:
+        if self._waiting:
+            if battle_in_progress(session):
+                return
+            self._waiting = False
+            self._begin(session)
+            if self.done:
+                return
         client = session.client
         if (
             "CombatState" not in client.active_state_names

@@ -24,6 +24,73 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger()
 
+# Event actions that start a battle against a character (trainer).
+TRAINER_BATTLE_ACTIONS = frozenset(
+    {"start_battle", "start_double_battle", "random_battle"}
+)
+
+
+def battle_in_progress(session: Session) -> bool:
+    """
+    Whether a battle is already running or about to start.
+
+    Every state on the stack is updated each frame, so a second CombatState
+    pushed on top of another would leave the lower one running unseen.
+
+    Parameters:
+        session: Session object.
+
+    Returns:
+        True if a CombatState is on the stack or waiting in the state queue.
+    """
+    client = session.client
+    return "CombatState" in client.active_state_names or (
+        client.has_queued_state("CombatState")
+    )
+
+
+def trainer_battle_pending(session: Session) -> bool:
+    """
+    Whether a running map event is still due to start a trainer battle.
+
+    A trainer who spots the player starts their event (lock controls,
+    walk over, talk) on the same step that may roll a wild encounter.
+
+    Parameters:
+        session: Session object.
+
+    Returns:
+        True if a running event has a trainer battle action at or after
+        its current action.
+    """
+    for running in session.client.event_engine.running_events.values():
+        if not running.is_running():
+            continue
+        upcoming = running.actions[running.action_index :]
+        if any(action.type in TRAINER_BATTLE_ACTIONS for action in upcoming):
+            return True
+    return False
+
+
+def wild_encounter_blocked(session: Session) -> bool:
+    """
+    Whether a random wild encounter must not start right now.
+
+    Parameters:
+        session: Session object.
+
+    Returns:
+        True if a battle is already running or queued, or a trainer is
+        about to challenge the player.
+    """
+    if battle_in_progress(session):
+        logger.info("A battle is already in progress, skipping encounter.")
+        return True
+    if trainer_battle_pending(session):
+        logger.info("A trainer battle is pending, skipping encounter.")
+        return True
+    return False
+
 
 def check_battle_legal(character: NPC) -> bool:
     """

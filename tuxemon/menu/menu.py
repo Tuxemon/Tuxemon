@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import tempfile
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import IntFlag
 from functools import cached_property, partial
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar
@@ -43,6 +43,7 @@ from tuxemon.platform.const.graphics import (
     FONT_COLOR,
     FONT_SHADOW_COLOR,
     FONT_SIZE,
+    FONT_SIZE_ARBATA,
     FONT_SIZE_BIG,
     FONT_SIZE_BIGGER,
     FONT_SIZE_BIGGEST,
@@ -79,6 +80,7 @@ class FontSettings:
     big: int
     bigger: int
     biggest: int
+    arbata: int
 
     @classmethod
     def from_context(cls, context: DisplayContext) -> FontSettings:
@@ -90,6 +92,7 @@ class FontSettings:
             big=s(FONT_SIZE_BIG),
             bigger=s(FONT_SIZE_BIGGER),
             biggest=s(FONT_SIZE_BIGGEST),
+            arbata=s(FONT_SIZE_ARBATA),
         )
 
 
@@ -118,8 +121,12 @@ class PygameMenuState(State):
         self.animation_progress = 0.0
 
         self.font_settings = font_settings
-        self.font_type = font_settings or FontSettings.from_context(
-            client.context
+        # Locales whose own font stands in for Arbata need it at another size.
+        self.font_type = font_settings or replace(
+            FontSettings.from_context(client.context),
+            arbata=client.context.scaling.scale_int(
+                client.config.locale.arbata_font_size
+            ),
         )
 
         self._menu_config = {

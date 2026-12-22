@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from tuxemon.config import (
+    LOCALE_FONT_MAP,
     ControllerConfig,
     ControlsConfig,
     InputConfig,
@@ -579,3 +580,25 @@ def test_copy_does_not_mutate_original():
     new = cfg.copy()
     new.config_model.display.resolution_x = 555
     assert cfg.config_model.display.resolution_x != 555
+
+
+@pytest.mark.parametrize(
+    "slug, own_font, size",
+    [
+        pytest.param("en_US", False, 18, id="latin"),
+        pytest.param("zh_CN", True, 8, id="chinese"),
+        pytest.param("ja", True, 8, id="japanese"),
+    ],
+)
+def test_arbata_falls_back_to_locale_font(slug, own_font, size):
+    model = TuxemonFullConfig()
+    model.game.locale = slug
+    model.game.font_file = LOCALE_FONT_MAP.get(
+        slug, LOCALE_FONT_MAP["default"]
+    )[0]
+    locale_cfg = LocaleConfig(model)
+
+    expected = model.game.font_file if own_font else "Arbata.ttf"
+    assert locale_cfg.has_own_font is own_font
+    assert locale_cfg.arbata_font_file == expected
+    assert locale_cfg.arbata_font_size == size

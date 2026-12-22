@@ -5561,7 +5561,7 @@ msgid "burrlock"
 msgstr "Burrlock"
 
 msgid "bursa_description"
-msgstr "It rejects fire as \'basic\', and produces only the fire of the mind."
+msgstr "It rejects fire as 'basic', and produces only the fire of the mind."
 
 msgid "bursa"
 msgstr "Bursa"

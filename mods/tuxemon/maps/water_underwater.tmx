@@ -420,8 +420,8 @@
   </object>
   <object id="48" name="Set Environment" type="event" x="752" y="736" width="16" height="16">
    <properties>
-    <property name="act1" value="set_environment water"/>
-    <property name="cond1" value="not environment_is water"/>
+    <property name="act1" value="set_environment underwater"/>
+    <property name="cond1" value="not environment_is underwater"/>
    </properties>
   </object>
   <object id="49" name="Create NPC" type="event" x="624" y="400" width="16" height="16">

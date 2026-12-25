@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from tuxemon.session import Session
     from tuxemon.technique.technique import Technique
 
-# damage each enemy takes when more than one of them is hit at once
+# damage each target takes when more than one enemy is hit at once
 MULTI_TARGET_MODIFIER = 0.75
 
 
@@ -60,7 +60,7 @@ class DamageEffect(CoreEffect):
 
         for monster in targets:
             dmg, m = formula.simple_damage_calculate(tech, user, monster)
-            if spread and monster in enemy_side:
+            if spread:
                 dmg = int(dmg * MULTI_TARGET_MODIFIER)
             monster.current_hp = max(0, monster.current_hp - dmg)
             if monster == target:

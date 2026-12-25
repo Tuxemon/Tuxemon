@@ -422,8 +422,8 @@ is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 by George_
 is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 ["City Tiles"](https://wiki.tuxemon.org/File:City_tiles.png)
-by [Mike Bramson](mailto:mnbramson@gmail.com)
-is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+recoloured from ["Roguelike City"](https://wiki.tuxemon.org/File:RoguelikeCity_magenta.png) by Kenney
+is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -889,7 +889,7 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 
 * ["Tea"](https://wiki.tuxemon.org/File:Tea_1.png) [https://opengameart.org/content/infusions-icons CC0]
 
-* ["Escape Key"](https://wiki.tuxemon.org/File:Item4.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* ["Escape Key"](https://wiki.tuxemon.org/File:Item4.png) by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["Tuxeball Ancient"](https://wiki.tuxemon.org/File:Tuxeball_ancient.png) adapted by JaskRendix from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -935,7 +935,7 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 
 * ["Tuxeball Xero"](https://wiki.tuxemon.org/File:Tuxeball_xero.png) adapted by JaskRendix from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* ["Nu Phone"](https://wiki.tuxemon.org/File:Item6.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* ["Nu Phone"](https://wiki.tuxemon.org/File:Item6.png) by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["Bank App"](https://wiki.tuxemon.org/File:Iridescent_item_7.png) modified by Sanglorian from original sprites by Ocean. [http://opengameart.org/content/oceans-icons CC BY 3.0]
 
@@ -945,7 +945,7 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 
 * ["Radio App"](https://wiki.tuxemon.org/index.php?title=File:Pixel_icons_by_oceansdream33.png) by Ocean. [http://opengameart.org/content/oceans-icons CC BY 3.0]
 
-* ["Spyder Pass"](https://wiki.tuxemon.org/File:Item5.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* ["Spyder Pass"](https://wiki.tuxemon.org/File:Item5.png) by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["Element Mantle"](https://wiki.tuxemon.org/index.php?title=File:Element-mantles.png) adapted by Sanglorian from a sprite by Archeia, licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
@@ -979,11 +979,11 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 
 * ["Technical Manual (Earth)"](https://wiki.tuxemon.org/File:Book_-_leather.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* ["Technical Manual (Fire)"](https://wiki.tuxemon.org/File:Item1.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* ["Technical Manual (Fire)"](https://wiki.tuxemon.org/File:Item1.png) by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["Technical Manual (Metal)"](https://wiki.tuxemon.org/File:Book_-_yellow.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-* ["Technical Manual (Water)"](https://wiki.tuxemon.org/File:Item2.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* ["Technical Manual (Water)"](https://wiki.tuxemon.org/File:Item2.png) by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["Technical Manual (Wood)"](https://wiki.tuxemon.org/File:Book_-_green.png) adapted by Sanglorian from a sprite by tamashihoshi, licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -1769,6 +1769,8 @@ From the CC0 Superpowers Asset Packs.
 
 * Melee, Ranged, Reliable, Reach and Touch icons made by Sanglorian using [https://opengameart.org/content/boxy-bold-font-0 Boxy Bold font], CC0 on OGA.
 
+* Bond hearts ("bond1.png" to "bond4.png") adapted by Sanglorian from ["Simple pixel hearts"](https://opengameart.org/content/simple-pixel-hearts) by ZaninDevelopers, licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 * ["icon_blinded.png"](https://wiki.tuxemon.org/File:Blind.png)
 [https://opengameart.org/content/rpg-ui-icons CC0 on OGA]
 
@@ -1827,8 +1829,7 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 [https://opengameart.org/content/rpg-ui-icons CC0 on OGA]
 
 * ["icon_harpooned.png"](https://wiki.tuxemon.org/File:Harpooned.png)
-Adapted by Sanglorian from a sprite by ["Catch Challenger"](https://github.com/alphaonex86/CatchChallenger-datapack),
-is licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+by Sanglorian is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["icon_lifeleech.png"](https://wiki.tuxemon.org/File:Dark-type.png)
 Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
@@ -1845,8 +1846,7 @@ is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/
 [https://opengameart.org/content/rpg-ui-icons CC0 on OGA]
 
 * ["icon_prickly.png"](https://wiki.tuxemon.org/File:Spikey.png)
-Adapted by Sanglorian from a sprite by ["Catch Challenger"](https://github.com/alphaonex86/CatchChallenger-datapack),
-is licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+by Sanglorian is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 * ["icon_recover.png"](https://wiki.tuxemon.org/File:Various15all7.png)
 [https://opengameart.org/content/various-icons CC0 on OGA]
@@ -1899,7 +1899,7 @@ Adapted by JaskRendix from a sprite from the ["Superpowers Asset Packs"](https:/
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["cave_background.png"](https://wiki.tuxemon.org/File:5_(240px).png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["cavern_background.png"](https://wiki.tuxemon.org/File:Region_concept_art.jpeg)
@@ -1908,7 +1908,7 @@ is by [Leo](https://wiki.tuxemon.org/index.php?title=Leo), licensed under
 Changes made: This was cropped from the concept art (upper right), the original was 1024×576, this version has been cropped down to 280x112 resolution.
 
 * ["cliff_background.png"](https://wiki.tuxemon.org/File:Cliff_battle,_compiled.png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["clouds_background.png"](https://wiki.tuxemon.org/File:Cloud_battle_3,_compiled_by_Bill.png)
@@ -1999,7 +1999,7 @@ is by [KnoblePersona](https://opengameart.org/content/ocean-background), license
 Changes made: This was cropped from the original image, the original was 480x216, this version has been cropped down to 240x112 resolution.
 
 * ["plain_background.png"](https://wiki.tuxemon.org/File:7_(240px).png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["sand_background.png"](https://wiki.tuxemon.org/File:Background_(240px).png)
@@ -2008,7 +2008,7 @@ is by [Leo](https://wiki.tuxemon.org/index.php?title=Leo), licensed under
 Changes made: This was cropped from the concept art, the original was 1567×885, this version has been cropped down to 280x112 resolution.
 
 * ["sea_background.png"](https://wiki.tuxemon.org/File:Sea_battle,_compiled_by_Bill.png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["snow_background.png"](https://wiki.tuxemon.org/File:Region_concept_art.jpeg)
@@ -2017,7 +2017,7 @@ is by [Leo](https://wiki.tuxemon.org/index.php?title=Leo), licensed under
 Changes made: This was cropped from the concept art (bottom right), the original was 1024×576, this version has been cropped down to 280x112 resolution.
 
 * ["snowplain_background.png"](https://wiki.tuxemon.org/File:4_(240).png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["stadium_background.png"]
@@ -2026,12 +2026,12 @@ is by [user: 22171](https://www.peakpx.com/22171/football-stadium), adapted by J
 Changes made: This was cropped from the original image, the original was 1280x720, this version has been cropped down to 280x112 resolution.
 
 * ["sunset_background.png"](https://wiki.tuxemon.org/File:Cloud_battle_2,_compiled_by_Bill.png)
-Adapted by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
+Cropped by Sanglorian from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
 which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 * ["underwater_background.png"]
-Adapted by JaskRendix from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
-which is licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+Adapted by JaskRendix from ["Underwater Fantasy"](https://opengameart.org/content/underwater-fantasy) by ansimuz,
+which is licensed under [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 * ["valley_background.png"]
 Adapted by JaskRendix from a sprite from the ["Superpowers Asset Packs"](https://github.com/sparklinlabs/superpowers-asset-packs),
@@ -2088,16 +2088,16 @@ licensed under [SIL Open Font License, 1.1](http://scripts.sil.org/OFL)
 
 Music
 ------
-* [A Night Of Dizzy Spells](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [All of Us](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* [A Night Of Dizzy Spells](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [All of Us](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 * [Boss Introduction](https://opengameart.org/content/boss-introduction) by Spring is licensed under [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-* [Chibi Ninja](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [Come and Find Me](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [Digital Native](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [Searching](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [HHavok-intro](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [HHavok-main](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* [Jumpshot](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* [Chibi Ninja](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [Come and Find Me](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [Digital Native](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [Searching](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [HHavok-intro](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [HHavok-main](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+* [Jumpshot](http://EricSkiff.com/music) by Eric Skiff is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 * [Lunar Joyride](https://opengameart.org/content/lunar-joyride-8-bit) by FoxSynergy is licensed under [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 * [Melody Eternal](https://opengameart.org/content/melody-eternal) by Trevor Lentz is licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 * [Taking Poison](https://opengameart.org/content/taking-poison) by Trevor Lentz is licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

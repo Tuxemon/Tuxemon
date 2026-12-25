@@ -416,3 +416,5 @@
   slug: sound_woosh_2_faint
 - file: monster/yehehe.ogg
   slug: sound_yehehe
+- file: monster/reverse_yehehe.ogg
+  slug: sound_yehehe_faint

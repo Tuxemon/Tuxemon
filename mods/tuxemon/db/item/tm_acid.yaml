@@ -1,4 +1,9 @@
 conditions:
+- type: base
+  parameters:
+  - tags
+  - toxic
+  operator: is
 - type: has_tech
   parameters:
   - acid

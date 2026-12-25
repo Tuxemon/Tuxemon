@@ -9,6 +9,7 @@ from functools import partial
 from tuxemon.formula import convert_ft, convert_km, convert_lbs, convert_mi
 from tuxemon.locale.locale import TranslatorManager
 from tuxemon.menu.formatter import CurrencyFormatter
+from tuxemon.platform import platform
 from tuxemon.platform.const.sizes import U_CM, U_FT, U_KG, U_KM, U_LB, U_MI
 from tuxemon.session import Session
 from tuxemon.ui.cipher_processor import CipherProcessor
@@ -87,9 +88,38 @@ class TextFormatter:
             "${{south}}": lambda: client.map_manager.map_south,
             "${{east}}": lambda: client.map_manager.map_east,
             "${{west}}": lambda: client.map_manager.map_west,
+            "${{run_button}}": self._get_run_button_label,
         }
         for placeholder, callable_func in player_client_map.items():
             self.register_replacement(placeholder, callable_func)
+
+    def _get_run_button_label(self) -> str:
+        """
+        Returns the name of the control the player uses to run.
+
+        On Android, or when the on-screen controller overlay is enabled,
+        this is the overlay's "B" button. Otherwise it is the keyboard key
+        bound to "B" in the controls config (e.g. "SHIFT").
+        """
+        config = self.session.client.config
+        if platform.is_android() or config.controller.overlay:
+            return "B"
+
+        labels: list[str] = []
+        for key in config.input.controls.b.split(","):
+            key = key.strip()
+            if not key:
+                continue
+            # Treat left/right modifier variants (lshift, rshift) as one key
+            for modifier in ("shift", "ctrl", "alt", "meta", "super"):
+                if key.lower() in (f"l{modifier}", f"r{modifier}"):
+                    key = modifier
+                    break
+            label = key.upper()
+            if label not in labels:
+                labels.append(label)
+
+        return " or ".join(labels) if labels else "B"
 
     def _register_unit_measure_replacements(self) -> None:
         """Registers replacements for units of measurement (metric vs. imperial)."""

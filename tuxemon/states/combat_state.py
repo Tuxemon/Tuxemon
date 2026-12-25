@@ -1225,6 +1225,14 @@ class CombatState(CombatAnimations):
                 self.combat_session.get_variable("new_tuxepedia")
             )
 
+            # The battle is over: wind down every monster (clearing
+            # conditions such as sniping, temporary boosts, charges) while
+            # the players are still known. Resetting the session below
+            # empties its player list, so the delayed "clean_combat" from
+            # the capture animation and the one in end_combat would
+            # otherwise find nobody to clean up.
+            self._on_clean_combat()
+
             if owner:
                 self.combat_session.field_monsters.remove_npc(owner)
                 self.combat_session.remove_player(owner)

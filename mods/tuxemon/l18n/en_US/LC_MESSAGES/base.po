@@ -2674,7 +2674,7 @@ msgid "changeling"
 msgstr "Changeling"
 
 msgid "chill_mist_description"
-msgstr "The user releases a freezing mist that lowers the opponent's stats."
+msgstr "The user releases a freezing mist."
 
 msgid "chill_mist"
 msgstr "Chill Mist"
@@ -3222,7 +3222,7 @@ msgid "inner_power"
 msgstr "Inner Power"
 
 msgid "insanity_description"
-msgstr "The user becomes consumed by rage, increasing its power."
+msgstr "The user becomes consumed by rage."
 
 msgid "insanity"
 msgstr "Insanity"
@@ -3347,7 +3347,7 @@ msgid "lust"
 msgstr "Lust"
 
 msgid "magic_spell_description"
-msgstr "They try to increase enemy cooldowns of non-ranged moves."
+msgstr "Increases enemy cooldowns of non-ranged moves."
 
 msgid "magic_spell"
 msgstr "Magic Spell"
@@ -3425,7 +3425,8 @@ msgid "mudslide"
 msgstr "Mudslide"
 
 msgid "mystic_blending_description"
-msgstr "The user becomes one with its surroundings, healing itself."
+msgstr ""
+"The user becomes one with its surroundings and its foe, healing itself."
 
 msgid "mystic_blending"
 msgstr "Mystic Blending"
@@ -3934,7 +3935,7 @@ msgstr "Stampede"
 msgid "starfall_description"
 msgstr ""
 "A shower of celestial bodies descends upon the opponent, inflicting damage "
-"and granting the user heightened focus while exhausting the opponent."
+"and stripping them of blessings."
 
 msgid "starfall"
 msgstr "Starfall"
@@ -4028,7 +4029,7 @@ msgstr "Sunburst"
 
 msgid "supernova_description"
 msgstr ""
-"A cataclysmic explosion of energy, dealing immense damage to all opponents."
+"A cataclysmic explosion of energy, dealing immense damage to an opponent."
 
 msgid "supernova"
 msgstr "Supernova"
@@ -4203,9 +4204,7 @@ msgid "venomous_tentacle"
 msgstr "Venomous Tentacle"
 
 msgid "viper_description"
-msgstr ""
-"The user launches a volley of sharp, wooden darts with incredible speed and "
-"accuracy."
+msgstr "The user launches a volley of sharp, wooden darts."
 
 msgid "viper"
 msgstr "Viper"

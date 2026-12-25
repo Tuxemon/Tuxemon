@@ -1769,6 +1769,8 @@ From the CC0 Superpowers Asset Packs.
 
 * Melee, Ranged, Reliable, Reach and Touch icons made by Sanglorian using [https://opengameart.org/content/boxy-bold-font-0 Boxy Bold font], CC0 on OGA.
 
+* Bond hearts ("bond1.png" to "bond4.png") adapted by Sanglorian from ["Simple pixel hearts"](https://opengameart.org/content/simple-pixel-hearts) by ZaninDevelopers, licensed under [CC-0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 * ["icon_blinded.png"](https://wiki.tuxemon.org/File:Blind.png)
 [https://opengameart.org/content/rpg-ui-icons CC0 on OGA]
 
